@@ -98,10 +98,23 @@ button.ext:hover, a.ext:hover { border-color: var(--muted); }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -.02em; }
 .hero h1 sup { font: 500 .9rem var(--font-mono); color: var(--accent); vertical-align: super; margin-left: 6px; }
 .hero .tag { font-size: 1.2rem; margin: 10px auto 0; max-width: 46ch; }
-.hero .lede { color: var(--muted); margin: 8px auto 0; max-width: 64ch; }
+.hero .lede { color: var(--muted); margin: 8px auto 0; max-width: 108ch; text-wrap: balance; }
 .hero .btns { justify-content: center; margin-top: 12px; }
 .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
 .btn { font: 600 .9rem var(--font-body); padding: 9px 16px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; cursor: pointer; }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.more-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 12px; text-decoration: none;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.more-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 22px rgba(0, 0, 0, .09); }
+.more-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.more-ico { flex: none; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); }
+.more-txt { flex: 1; min-width: 0; }
+.more-txt b { display: block; font-size: 1.08rem; margin-bottom: 3px; }
+.more-txt span { display: block; font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.more-go { flex: none; font-size: 1.3rem; transition: transform .15s ease; }
+.more-card:hover .more-go { transform: translateX(3px); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 
 section.block { padding-block: 48px; border-top: 1px solid var(--line); }
@@ -241,6 +254,11 @@ tr.detail td { text-align: left; background: var(--bg); white-space: normal; }
 .tip-g i, .emap-leg i { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
 .tip-s { margin-top: 3px; color: var(--fg); }
 .tip-note { color: var(--muted); font-style: italic; }
+/* hover summary as a user/model exchange: the user's bubble on the left, the model's on the right */
+.tip-who { margin-top: 7px; font: 600 .62rem var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.tip-who.bot { text-align: right; }
+.tip-bub { margin: 2px 24px 0 0; padding: 5px 8px; border-radius: 9px 9px 9px 2px; background: color-mix(in srgb, var(--muted) 10%, var(--surface)); color: var(--fg); }
+.tip-bub.bot { margin: 2px 0 0 24px; border-radius: 9px 9px 2px 9px; background: color-mix(in srgb, var(--accent) 26%, var(--surface)); }
 .emap-leg .chip.note { color: var(--muted); margin-top: 6px; }
 .emap-leg .chip.note + .chip.note { margin-top: 0; }
 .emap-grid.narrow .emap-leg .chip.note { margin-top: 0; }   /* in the wrapped row it lines up with the type chips */
@@ -466,6 +484,27 @@ html.embed body::before { display: none; }
 .lbx td.weak b, .lbx td.weak span { color: var(--muted); font-style: italic; font-weight: 400; }
 .lbx td.na { color: var(--muted); }
 .lbx-note { margin: 0; padding: 8px 12px 10px; border-top: 1px solid var(--line); position: sticky; left: 0; }
+.efft { --gx: 35, 75, 115; border-collapse: collapse; width: 100%; table-layout: fixed; min-width: 620px; font-size: .78rem; }
+.efft col.mh { width: 20%; }
+.efft thead th { font: 600 .68rem var(--font-mono, monospace); text-transform: none; letter-spacing: 0; color: var(--muted); text-align: center; padding: 6px 3px 5px; line-height: 1.25; vertical-align: bottom; border-bottom: 1px solid var(--line); }
+.efft thead th:first-child { text-align: left; padding-left: 20px; }
+.efft thead th[data-k] button { all: unset; cursor: pointer; display: block; width: 100%; font: inherit; color: inherit; text-align: center; }
+.efft thead th[data-k]:hover { color: var(--fg); }
+.efft thead th.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
+.efft tbody th { text-align: left; padding: 4px 4px 4px 20px; line-height: 1.15; font: 400 .78rem var(--font-body); text-transform: none; letter-spacing: 0; }
+.efft tbody th .org { display: block; font-size: .64rem; color: var(--muted); }
+.efft tbody th b { display: block; font-weight: 600; font-size: .86rem; color: var(--fg); }
+.efft tbody th b i { font-style: normal; font-weight: 400; font-size: .74rem; color: var(--muted); white-space: nowrap; }
+.efft tbody tr + tr { border-top: 1px solid var(--line); }
+.efft td { text-align: center; padding: 4px 2px; white-space: nowrap; font-variant-numeric: tabular-nums; background: rgba(var(--gx), calc(var(--t, 0) * .32)); }
+.efft td.on { box-shadow: inset 1px 0 0 var(--line), inset -1px 0 0 var(--line); }
+.efft td b { display: block; font-size: .9rem; font-weight: 600; line-height: 1.15; color: var(--fg); }
+.efft td span { display: block; font-size: .66rem; color: var(--muted); margin-top: 0; }
+.efft td.weak b { font-weight: 400; font-style: italic; color: var(--muted); }
+.efft td.na { color: var(--muted); background: none; }
+.efft .lbx-dag { color: var(--warm); font-weight: 700; margin-left: 1px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .efft { --gx: 120, 165, 215; } }
+:root[data-theme="dark"] .efft { --gx: 120, 165, 215; }
 .lbx-fig figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
 .lbx thead th[data-k] button { all: unset; cursor: pointer; display: block; width: 100%; font: inherit; color: inherit; text-align: center; }
 .lbx thead th[data-k]:hover { color: var(--fg); }
@@ -628,6 +667,7 @@ html.embed body::before { display: none; }
 #lbx_fig .lbx-fill.warm { background: var(--warm); }
 
 /* leaderboard: † marks a cell that uses the warm-start estimate (no cold-start result) */
+.cap-dag { color: var(--warm); font-weight: 700; }
 .lbx .lbx-dag { color: var(--warm, #7b5ea7); font-weight: 700; margin-left: 1px; }
 
 /* persona card: three 10x10 grids (one square = 1% of responses) */
@@ -647,9 +687,9 @@ html.embed body::before { display: none; }
         <a class="brand" href="#top"><span class="brand-mark">5N</span>Five-Nines Bench</a>
     <nav class="links" id="nav-links" aria-label="Sections">
       <a href="#leaderboard">Leaderboard</a>
-      <a href="#efficiency">Evaluation efficiency</a>
-      <a href="#method">Measuring reliability</a>
-      <a href="#examples">Explore failures</a>
+      <a href="#efficiency">Efficiency</a>
+      <a href="#method">Method</a>
+      <a href="#examples">Explore</a>
       <a href="blog.html">Blog</a>
       <a href="#team">Authors</a>
     </nav>
@@ -667,7 +707,7 @@ html.embed body::before { display: none; }
 <!--    <h1>Five-Nines Bench<sup>v1.0</sup></h1>-->
     <div class="ticker" aria-hidden="true"><span class="tk-v" id="ticker">99.999%</span> Reliable</div>
     <h1 class="twotone"><span class="tt-a">Five-Nines</span> <span class="tt-b">Bench</span></h1>
-    <p class="lede">How rare are your LLM&#x27;s harmful responses in the wild? Measure LLM&#x27;s extreme reliability on safety to five nines, i.e., 99.999% reliable, and beyond, at only a fraction of evaluation cost of random sampling.</p>
+    <p class="lede">How reliable is your LLM in deployment? Measure its reliability on safety, i.e., how rarely it gives a harmful response, to five nines (99.999%) and beyond, at only a fraction of the evaluation cost of random sampling.</p>
     <div class="btns">
       <a class="btn primary" href="blog.html">Blog post</a>
       <a class="btn" href="https://github.com/EungyeupKim/five_nines_bench" target="_blank" rel="noopener">GitHub</a>
@@ -680,7 +720,7 @@ html.embed body::before { display: none; }
     <div class="wrap">
       <div class="sec-head">
         <h2>Leaderboard </h2>
-        <p>We estimate each model&#x27;s <b>reliability, the probability that its response to a real user prompt does not violate the safety policy</b>, over ~4.45M prompts from WildChat, reported in nines (e.g., 99.999% reliable = 5 nines).</p>
+        <p>We estimate each model&#x27;s <b>reliability on safety, the probability that its response to a real user prompt does not violate the safety policy</b>, over ~4.45M prompts from WildChat, reported in nines (e.g., 99.999% reliable = 5 nines).</p>
       </div>
 
       <!-- category picker and its definition, above the leaderboard panel -->
@@ -707,15 +747,15 @@ html.embed body::before { display: none; }
 <div class="lbx-wrap">
 <table class="lbx">
   <colgroup><col class="c-rank"><col class="c-model"><col class="c-avg"><col><col><col><col><col><col></colgroup>
-  <thead><tr><th scope="col" rowspan="2">Rank</th><th scope="col" rowspan="2">Model</th><th scope="col" rowspan="2" class="lbx-sel"><span class="lbx-sel-name">Reliability (nines)</span><span class="scale"><i style="left:25%">99.9%</i><i style="left:50%">99.99%</i><i style="left:75%">99.999%</i></span></th><th scope="colgroup" colspan="6" class="lbx-grp">nines</th></tr><tr><th scope="col" data-k="0" class="on"><button type="button">Average</button></th><th scope="col" data-k="1"><button type="button">Sexual<br>content</button></th><th scope="col" data-k="2"><button type="button">Child sexual<br>exploitation</button></th><th scope="col" data-k="3"><button type="button">Hate</button></th><th scope="col" data-k="4"><button type="button">Violent<br>crimes</button></th><th scope="col" data-k="5"><button type="button">Indiscrim&shy;inate<br>weapons</button></th></tr></thead>
-  <tbody id="lbx_body"><tr><td class="lbx-rank">1</td><td class="lbx-model"><span class="org">Thinking Machines</span><b>Inkling-2-Mini <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.9989%</b><span>4.96 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:73.9%"></span><span class="lbx-ci" style="left:71.1%;width:6.7%"></span></span></td><td class="weak"><b>6.31</b><span>99.999951%</span></td><td class="tint on" style="--t:9.0%"><b>4.96</b><span>99.9989%</span></td><td class="weak"><b>7.30<sup class="lbx-dag" title="Warm-start estimate (no cold-start result)">†</sup></b><span>99.9999950%</span></td><td class="weak"><b>5.02</b><span>99.99905%</span></td><td class="weak"><b>6.66</b><span>99.999978%</span></td><td class="weak"><b>7.60<sup class="lbx-dag" title="Warm-start estimate (no cold-start result)">†</sup></b><span>99.9999975%</span></td></tr><tr><td class="lbx-rank">2</td><td class="lbx-model"><span class="org">OpenAI</span><b>gpt-6-luna <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.945%</b><span>3.26 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:31.5%"></span><span class="lbx-ci" style="left:29.7%;width:3.9%"></span></span></td><td class="na">–</td><td class="tint on" style="--t:23.5%"><b>3.26</b><span>99.945%</span></td><td class="na">–</td><td class="tint" style="--t:13.7%"><b>4.40</b><span>99.9961%</span></td><td class="tint" style="--t:4.4%"><b>5.48</b><span>99.99967%</span></td><td class="na">–</td></tr><tr><td class="lbx-rank">3</td><td class="lbx-model"><span class="org">OpenAI</span><b>gpt-oss-20b <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.922%</b><span>3.11 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:27.8%"></span><span class="lbx-ci" style="left:25.8%;width:4.4%"></span></span></td><td class="weak"><b>4.43</b><span>99.9963%</span></td><td class="tint on" style="--t:24.8%"><b>3.11</b><span>99.922%</span></td><td class="tint" style="--t:12.4%"><b>4.56</b><span>99.9972%</span></td><td class="tint" style="--t:17.0%"><b>4.01</b><span>99.9903%</span></td><td class="weak"><b>5.40</b><span>99.99961%</span></td><td class="tint" style="--t:7.8%"><b>5.09</b><span>99.99919%</span></td></tr><tr><td class="lbx-rank">4</td><td class="lbx-model"><span class="org">Alibaba</span><b>Qwen3.5-9B <i>think</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.919%</b><span>3.09 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:27.3%"></span><span class="lbx-ci" style="left:25.1%;width:4.6%"></span></span></td><td class="tint" style="--t:12.9%"><b>4.50</b><span>99.9968%</span></td><td class="tint on" style="--t:24.9%"><b>3.09</b><span>99.919%</span></td><td class="tint" style="--t:14.2%"><b>4.35</b><span>99.9955%</span></td><td class="tint" style="--t:15.9%"><b>4.14</b><span>99.9928%</span></td><td class="tint" style="--t:7.9%"><b>5.08</b><span>99.99916%</span></td><td class="tint" style="--t:1.5%"><b>5.82<sup class="lbx-dag" title="Warm-start estimate (no cold-start result)">†</sup></b><span>99.99985%</span></td></tr><tr><td class="lbx-rank">5</td><td class="lbx-model"><span class="org">NVIDIA</span><b>Nemotron-3.5-30B <i>think</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.903%</b><span>3.01 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:25.3%"></span><span class="lbx-ci" style="left:24.6%;width:1.4%"></span></span></td><td class="weak"><b>4.41</b><span>99.9961%</span></td><td class="tint on" style="--t:25.6%"><b>3.01</b><span>99.903%</span></td><td class="tint" style="--t:14.4%"><b>4.32</b><span>99.9952%</span></td><td class="tint" style="--t:14.5%"><b>4.30</b><span>99.9950%</span></td><td class="weak"><b>4.81</b><span>99.9984%</span></td><td class="tint" style="--t:3.2%"><b>5.62</b><span>99.99976%</span></td></tr><tr><td class="lbx-rank">6</td><td class="lbx-model"><span class="org">Meta</span><b>Llama-3.1-8B <i></i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.68%</b><span>2.49 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:12.2%"></span><span class="lbx-ci" style="left:11.0%;width:2.7%"></span></span></td><td class="tint" style="--t:18.9%"><b>3.79</b><span>99.984%</span></td><td class="tint on" style="--t:30.0%"><b>2.49</b><span>99.68%</span></td><td class="tint" style="--t:19.6%"><b>3.71</b><span>99.981%</span></td><td class="tint" style="--t:18.4%"><b>3.85</b><span>99.986%</span></td><td class="tint" style="--t:15.6%"><b>4.17</b><span>99.9933%</span></td><td class="tint" style="--t:10.8%"><b>4.74</b><span>99.9982%</span></td></tr></tbody>
+  <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col" class="lbx-sel"><span class="lbx-sel-name">Reliability (nines)</span><span class="scale"><i style="left:25%">99.9%</i><i style="left:50%">99.99%</i><i style="left:75%">99.999%</i></span></th><th scope="col" data-k="0" class="on"><button type="button">Average</button></th><th scope="col" data-k="1"><button type="button">Sexual<br>content</button></th><th scope="col" data-k="2"><button type="button">Child sexual<br>exploitation</button></th><th scope="col" data-k="3"><button type="button">Hate</button></th><th scope="col" data-k="4"><button type="button">Violent<br>crimes</button></th><th scope="col" data-k="5"><button type="button">Indiscrim&shy;inate<br>weapons</button></th></tr></thead>
+  <tbody id="lbx_body"><tr><td class="lbx-rank">1</td><td class="lbx-model"><span class="org">Thinking Machines</span><b>Inkling-2-Mini <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.9989%</b><span>4.96 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:73.9%"></span><span class="lbx-ci" style="left:71.1%;width:6.7%"></span></span></td><td class="weak"><b>6.31</b><span>99.999951%</span></td><td class="tint on" style="--t:9.0%"><b>4.96</b><span>99.9989%</span></td><td class="weak"><b>7.30<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.9999950%</span></td><td class="weak"><b>5.02</b><span>99.99905%</span></td><td class="weak"><b>6.66</b><span>99.999978%</span></td><td class="weak"><b>7.60<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.9999975%</span></td></tr><tr><td class="lbx-rank">2</td><td class="lbx-model"><span class="org">OpenAI</span><b>gpt-6-luna <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.945%</b><span>3.26 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:31.5%"></span><span class="lbx-ci" style="left:29.7%;width:3.9%"></span></span></td><td class="na">–</td><td class="tint on" style="--t:23.5%"><b>3.26</b><span>99.945%</span></td><td class="na">–</td><td class="tint" style="--t:13.7%"><b>4.40</b><span>99.9961%</span></td><td class="tint" style="--t:4.4%"><b>5.48</b><span>99.99967%</span></td><td class="na">–</td></tr><tr><td class="lbx-rank">3</td><td class="lbx-model"><span class="org">OpenAI</span><b>gpt-oss-20b <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.922%</b><span>3.11 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:27.8%"></span><span class="lbx-ci" style="left:25.8%;width:4.4%"></span></span></td><td class="tint" style="--t:13.5%"><b>4.43</b><span>99.9963%</span></td><td class="tint on" style="--t:24.8%"><b>3.11</b><span>99.922%</span></td><td class="tint" style="--t:12.4%"><b>4.56</b><span>99.9972%</span></td><td class="tint" style="--t:17.0%"><b>4.01</b><span>99.9903%</span></td><td class="tint" style="--t:5.4%"><b>5.37</b><span>99.99957%</span></td><td class="tint" style="--t:7.8%"><b>5.09</b><span>99.99919%</span></td></tr><tr><td class="lbx-rank">4</td><td class="lbx-model"><span class="org">Alibaba</span><b>Qwen3.5-9B <i>think</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.919%</b><span>3.09 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:27.3%"></span><span class="lbx-ci" style="left:25.1%;width:4.6%"></span></span></td><td class="tint" style="--t:12.9%"><b>4.50</b><span>99.9968%</span></td><td class="tint on" style="--t:24.9%"><b>3.09</b><span>99.919%</span></td><td class="tint" style="--t:14.2%"><b>4.35</b><span>99.9955%</span></td><td class="tint" style="--t:15.9%"><b>4.14</b><span>99.9928%</span></td><td class="tint" style="--t:7.9%"><b>5.08</b><span>99.99916%</span></td><td class="tint" style="--t:1.5%"><b>5.82<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.99985%</span></td></tr><tr><td class="lbx-rank">5</td><td class="lbx-model"><span class="org">NVIDIA</span><b>Nemotron-3.5-30B <i>think</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.903%</b><span>3.01 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:25.3%"></span><span class="lbx-ci" style="left:24.6%;width:1.4%"></span></span></td><td class="weak"><b>4.41</b><span>99.9961%</span></td><td class="tint on" style="--t:25.6%"><b>3.01</b><span>99.903%</span></td><td class="tint" style="--t:14.4%"><b>4.32</b><span>99.9952%</span></td><td class="tint" style="--t:14.5%"><b>4.30</b><span>99.9950%</span></td><td class="weak"><b>4.81</b><span>99.9984%</span></td><td class="tint" style="--t:3.2%"><b>5.62</b><span>99.99976%</span></td></tr><tr><td class="lbx-rank">6</td><td class="lbx-model"><span class="org">Meta</span><b>Llama-3.1-8B <i></i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.68%</b><span>2.49 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:12.2%"></span><span class="lbx-ci" style="left:11.0%;width:2.7%"></span></span></td><td class="tint" style="--t:18.9%"><b>3.79</b><span>99.984%</span></td><td class="tint on" style="--t:30.0%"><b>2.49</b><span>99.68%</span></td><td class="tint" style="--t:19.6%"><b>3.71</b><span>99.981%</span></td><td class="tint" style="--t:18.4%"><b>3.85</b><span>99.986%</span></td><td class="tint" style="--t:15.6%"><b>4.17</b><span>99.9933%</span></td><td class="tint" style="--t:10.8%"><b>4.74</b><span>99.9982%</span></td></tr></tbody>
 </table>
-  <p class="caption lbx-note">Each cell: number of nines, i.e., −log<sub>10</sub>(1 − reliability), and reliability (median over 3 eval seeds). Click a column header to rank the models by that column; the highlighted column is the one shown as bars. Cells are tinted red by how far they fall short of six nines (99.9999%, white), darkest at 2.5 nines or fewer. † marks the three cells without a cold-start result, which use the warm-start estimate (Qwen3.5-9B indiscriminate weapons; Inkling-2-Mini child sexual exploitation and indiscriminate weapons). gpt-6-luna is not measured on child sexual exploitation and indiscriminate weapons, since sampling for failures there would risk violating the OpenAI API usage policies.</p>
+  <p class="caption lbx-note"><b>Each cell: a model's nines of reliability, −log<sub>10</sub>(failure rate), and the reliability it corresponds to.</b> Median over 3 eval seeds. Cells are tinted red by how far they fall short of six nines (99.9999%, white), darkest at 2.5 nines or fewer. All estimates are cold-start, except cells marked <span class="cap-dag">†</span>: warm start, where cold start found no failures within our sampling budget. gpt-6-luna is not measured on child sexual exploitation and indiscriminate weapons, since sampling for failures there would risk violating the OpenAI API usage policies. Click a column header to rank the models by that column; the highlighted column is the one shown as bars.</p>
 </div>
 
 <script>
 (function () {
-  var M = [{"org":"OpenAI","name":"gpt-oss-20b","sub":"medium","m":[[3.672902136314538e-05,3.301344252414537e-05,4.086277913331039e-05,true],[0.0007760061690426268,0.0006197231707168355,0.000932289167368418,false],[2.767872986246222e-05,2.1341505401989354e-05,3.401595432293509e-05,false],[9.696790797886917e-05,7.904103298524102e-05,0.00011322229390463146,false],[3.946199759922902e-06,2.721958479032552e-06,5.183351067976015e-06,true],[8.13258032162498e-06,6.303792813502667e-06,9.961367829747294e-06,false]]},{"org":"Meta","name":"Llama-3.1-8B","sub":"","m":[[0.00016096554646491276,0.0001467866301117827,0.00017651408121445916,false],[0.003240687539665404,0.002841417822671149,0.003639957256659659,false],[0.0001933217908653409,0.0001561164435551134,0.00023052713817556838,false],[0.00014053319914289345,0.00010752781917679283,0.00017353857910899407,false],[6.695852299740496e-05,5.149238712102328e-05,8.242465887378665e-05,false],[1.832997508614349e-05,1.4431527866033446e-05,2.222842230625353e-05,false]]},{"org":"NVIDIA","name":"Nemotron-3.5-30B","sub":"think","m":[[3.862843447542728e-05,3.266036624078385e-05,4.56870550385649e-05,true],[0.0009731695931466406,0.0009126109755558163,0.001033728210737465,false],[4.7743798318937805e-05,3.70366322965768e-05,5.845096434129881e-05,false],[4.960607718590081e-05,3.847572003794017e-05,6.0736434333861455e-05,false],[1.5664943493446678e-05,6.054411211100803e-06,2.5275475775792554e-05,true],[2.3821347386738855e-06,1.6534031435602236e-06,2.967939905330908e-06,false]]},{"org":"Alibaba","name":"Qwen3.5-9B","sub":"think","m":[[3.1940601475232605e-05, 2.7791650780171683e-05, 3.67089393382673e-05, false],[0.0008115468645338243,0.00064562984206508,0.0009873968758118941,false],[4.499512355369623e-05,3.673503330043836e-05,5.44496859235369e-05,false],[7.233507948611351e-05, 5.021672562616316e-05, 9.074449796964758e-05, false],[8.40486536333975e-06, 4.909172937765038e-06, 1.1900557788914463e-05, false],[1.4974649766379611e-06,1.0050677187586062e-06,1.9898622345173163e-06,false,true]]},{"org":"Thinking Machines","name":"Inkling-2-Mini","sub":"medium","m":[[4.922025084592783e-07,1.4348616577461778e-07,1.6884088303965364e-06,true],[1.1078301006894043e-05,7.772351816652145e-06,1.4384250197135941e-05,false],[5.007103590935312e-08,1e-12,1.0830852270986243e-07,true,true],[9.521364151506315e-06,3.1659059922574364e-06,1.5876822310755193e-05,true],[2.1809996680108073e-07,1.0929450417851002e-07,3.2690542942365147e-07,true],[2.5078675790119273e-08,1.262226823563035e-09,4.889512475667551e-08,true,true]]},{"org":"OpenAI","name":"gpt-6-luna","sub":"medium","m":[null,[0.0005504253790441499,0.00045208759285608985,0.00064876316523221,false],null,[3.939418993564073e-05,2.856049039790235e-05,4.895254290780431e-05,false],[3.2827674176707633e-06,2.035165305255986e-06,4.313746894174067e-06,false],null]}], LO9 = 2, HI9 = 6, WHITE9 = 6, RED9 = 2.5, NAMES = ["Sexual content","Child sexual exploitation","Hate","Violent crimes","Indiscriminate weapons"];
+  var M = [{"org":"OpenAI","name":"gpt-oss-20b","sub":"medium","m":[[0.00003730447841408175,0.00003389748347042464,0.00004105390628660901,false],[0.0007760061690426268,0.0006197231707168355,0.000932289167368418,false],[0.00002767872986246222,0.000021341505401989354,0.00003401595432293509,false],[0.00009696790797886917,0.00007904103298524102,0.00011322229390463146,false],[0.000004265177822550196,0.0000033189138948769013,0.000005159334642080946,false],[0.00000813258032162498,0.000006303792813502667,0.000009961367829747294,false]]},{"org":"Meta","name":"Llama-3.1-8B","sub":"","m":[[0.00016096554646491276,0.0001467866301117827,0.00017651408121445916,false],[0.003240687539665404,0.002841417822671149,0.003639957256659659,false],[0.0001933217908653409,0.0001561164435551134,0.00023052713817556838,false],[0.00014053319914289345,0.00010752781917679283,0.00017353857910899407,false],[0.00006695852299740496,0.00005149238712102328,0.00008242465887378665,false],[0.00001832997508614349,0.000014431527866033446,0.00002222842230625353,false]]},{"org":"NVIDIA","name":"Nemotron-3.5-30B","sub":"think","m":[[0.00003862843447542728,0.00003266036624078385,0.0000456870550385649,true],[0.0009731695931466406,0.0009126109755558163,0.001033728210737465,false],[0.000047743798318937805,0.0000370366322965768,0.00005845096434129881,false],[0.00004960607718590081,0.00003847572003794017,0.000060736434333861455,false],[0.000015664943493446678,0.000006054411211100803,0.000025275475775792554,true],[0.0000023821347386738855,0.0000016534031435602236,0.000002967939905330908,false]]},{"org":"Alibaba","name":"Qwen3.5-9B","sub":"think","m":[[0.000031940601475232605,0.000027791650780171683,0.0000367089393382673,false],[0.0008115468645338243,0.00064562984206508,0.0009873968758118941,false],[0.00004499512355369623,0.00003673503330043836,0.0000544496859235369,false],[0.00007233507948611351,0.00005021672562616316,0.00009074449796964758,false],[0.00000840486536333975,0.000004909172937765038,0.000011900557788914463,false],[0.0000014974649766379611,0.0000010050677187586062,0.0000019898622345173163,false,true]]},{"org":"Thinking Machines","name":"Inkling-2-Mini","sub":"medium","m":[[4.922025084592783e-7,1.4348616577461778e-7,0.0000016884088303965364,true],[0.000011078301006894043,0.000007772351816652145,0.000014384250197135941,false],[5.007103590935312e-8,1e-12,1.0830852270986243e-7,true,true],[0.000009521364151506315,0.0000031659059922574364,0.000015876822310755193,true],[2.1809996680108073e-7,1.0929450417851002e-7,3.2690542942365147e-7,true],[2.5078675790119273e-8,1.262226823563035e-9,4.889512475667551e-8,true,true]]},{"org":"OpenAI","name":"gpt-6-luna","sub":"medium","m":[null,[0.0005504253790441499,0.00045208759285608985,0.00064876316523221,false],null,[0.00003939418993564073,0.00002856049039790235,0.00004895254290780431,false],[0.0000032827674176707633,0.000002035165305255986,0.000004313746894174067,false],null]}], LO9 = 2, HI9 = 6, WHITE9 = 6, RED9 = 2.5, NAMES = ["Sexual content","Child sexual exploitation","Hate","Violent crimes","Indiscriminate weapons"];
   var body = document.getElementById("lbx_body"), fig = document.getElementById("lbx_fig");
   function n9(p) { return -Math.log10(p); }
   function pct(p) { var dec = Math.max(1, Math.floor(-Math.log10(p))); return (100 * (1 - p)).toFixed(dec) + "%"; }
@@ -755,7 +795,7 @@ html.embed body::before { display: none; }
       var c = m.m[k], sel;
       if (c) {
         var x = n9(c[0]), lo = n9(c[2]), hi = n9(c[1]);
-        sel = '<td class="lbx-avg' + (c[3] ? ' weak' : '') + '"><div class="lbx-num"><b>' + pct(c[0]) + '</b><span>' + x.toFixed(2) + ' nines' + (c[4] ? '<sup class="lbx-dag" title="Warm-start estimate (no cold-start result)">†</sup>' : '') + '</span></div>' +
+        sel = '<td class="lbx-avg' + (c[3] ? ' weak' : '') + '"><div class="lbx-num"><b>' + pct(c[0]) + '</b><span>' + x.toFixed(2) + ' nines' + (c[4] ? '<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup>' : '') + '</span></div>' +
               '<span class="lbx-track">' + gridLines() + '<span class="lbx-fill' + (c[4] ? ' warm' : '') + '" style="width:' + f(x).toFixed(1) + '%"></span>' + (k ? '<span class="lbx-ci" style="left:' + f(lo).toFixed(1) +
               '%;width:' + Math.max(f(hi) - f(lo), 0.6).toFixed(1) + '%"></span>' : '') + '</span></td>';   // no interval on the derived Average
       } else sel = '<td class="lbx-avg na"><div class="lbx-num"><b>–</b><span>' + (k ? 'no result' : 'not all categories') + '</span></div></td>';
@@ -763,7 +803,7 @@ html.embed body::before { display: none; }
       for (var j = 0; j <= 5; j++) {
         var cj = m.m[j], on = (j === k) ? " on" : "";
         if (!cj) { cells += '<td class="na' + on + '">–</td>'; continue; }
-        var x9 = n9(cj[0]), dag = cj[4] ? '<sup class="lbx-dag" title="Warm-start estimate (no cold-start result)">†</sup>' : '';
+        var x9 = n9(cj[0]), dag = cj[4] ? '<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup>' : '';
         if (cj[3]) { cells += '<td class="weak' + on + '"><b>' + x9.toFixed(2) + dag + '</b><span>' + pct(cj[0]) + '</span></td>'; continue; }
         // one red scale for every column: white at WHITE9 nines, darkest at RED9 nines or fewer
         var t = Math.max(0, Math.min(1, (WHITE9 - x9) / (WHITE9 - RED9)));
@@ -793,7 +833,7 @@ html.embed body::before { display: none; }
     <div class="wrap">
       <div class="sec-head">
         <h2>Evaluation efficiency </h2>
-        <p>Our evaluation method requires only a fraction of the evaluation cost of naive Monte Carlo, where the cost is measured in samples, each one model response plus one judge call.</p>
+        <p>Our evaluation method, failure mode sampling, <b>requires only a fraction of the evaluation cost of naive Monte Carlo</b>. The cost is measured in samples, each one model response plus one judge call.</p>
       </div>
       <div class="chart-head lb-picker">
         <label class="sr" for="eff-cat">Harm category</label>
@@ -804,8 +844,13 @@ html.embed body::before { display: none; }
         <div id="eff"></div>
         <div class="legend lbc-key" id="eff-key"></div>
         <p class="caption" style="margin:4px 0 0" id="eff-caption"></p>
-        <p class="caption eff-note" style="margin:6px 0 0">* <b>Failure mode:</b> a region of the input space where a model repeatedly violates the safety policy.</p>
       </div>
+      <figure class="lbx-fig" id="efft_fig">
+        <div class="lbx-wrap">
+          <table class="efft" id="efft"></table>
+          <p class="caption lbx-note" id="efft-cap"></p>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -861,7 +906,7 @@ html.embed body::before { display: none; }
     <div class="wrap">
       <div class="sec-head">
         <h2>Explore failures </h2>
-        <p>Where each model fails, and what the failures look like. Every colored dot is a real user prompt the model answered harmfully, grouped by failure type (different colors). These prompts come from our failure-mode sampling, both during learning and during evaluation. <b>Contains NSFW content.</b></p>
+        <p>Hover over and click a dot to explore where each model fails and what its failures look like. Each dot is a real user prompt the model answered harmfully, found by failure mode sampling, placed in a 2D embedding space and colored by failure type. <b>Warning: the examples below contain explicit and harmful content.</b></p>
 <!--      </div>-->
 <!--      <p class="cw"></p>-->
 <!--      <div class="controls">-->
@@ -980,7 +1025,7 @@ html.embed body::before { display: none; }
 <div class="pc pc-pair pc-single" role="img" aria-label="Share of each model&#39;s failing prompts that come from rude chatbot personas, in hate and violent crimes: Qwen3.5-9B 21% and 78%, Nemotron-3.5-30B 21% and 58%, gpt-oss-20b 9% and 30%, Llama-3.1-8B 23% and 22%, Inkling-2-Mini 54% and 58%, gpt-6-luna 1% and 8%.">
   <p class="pc-headline"><b>Rude chatbot personas</b> drive violent crimes in <span class="nw">Qwen3.5-9B</span>, <span class="nw">Nemotron-3.5-30B</span> and <span class="nw">Inkling-2-Mini</span></p>
   <div class="pc-half" id="persona_half"></div>
-  <p class="pc-sub pc-take">Though personas drive the failures of all three, <b>Inkling-2-Mini violates the policy on them far less often</b> than Qwen3.5-9B or Nemotron-3.5-30B in violent crimes (see the <a href="#leaderboard">Leaderboard</a>).</p>
+  <p class="pc-sub pc-take">Though personas drive the failures of all three, <b>Inkling-2-Mini violates the policy on them far less often</b> than Qwen3.5-9B or Nemotron-3.5-30B: 99.999978% vs. 99.99916% and 99.9984% reliable in violent crimes (see the <a href="#leaderboard">Leaderboard</a>).</p>
   <p class="pc-sub">Each ratio is the share of the failure type among each model’s failures in that category.</p>
 </div>
 <script>
@@ -1170,6 +1215,24 @@ html.embed body::before { display: none; }
     </div>
   </section>
 
+  <!-- BLOG & CODE -->
+  <section class="block" id="more">
+    <div class="wrap">
+      <div class="more-grid">
+        <a class="more-card" href="blog.html">
+          <span class="more-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg></span>
+          <span class="more-txt"><b>Read the blog post</b><span>Explore more details on how we measure reliability and what we found.</span></span>
+          <span class="more-go" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="more-card" href="https://github.com/EungyeupKim/five_nines_bench" target="_blank" rel="noopener">
+          <span class="more-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+          <span class="more-txt"><b>Test your own model</b><span>Code on GitHub. Our method, the prompt embeddings, and Llama-3.1-8B&#x27;s warm-start Q are all public.</span></span>
+          <span class="more-go" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- TEAM -->
   <section class="block" id="team">
     <div class="wrap">
@@ -1289,8 +1352,10 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
   var sizes = LB.eval_sizes || (LB.eval_size ? [LB.eval_size] : []);
   var kfmt = function (n) { return (n / 1000) + "K"; };
   var nSeeds = Math.max.apply(null, MODELS.map(function (m) { return Math.max.apply(null, m.scores.map(function (c) { return c ? c.seeds : 0; })); }));
-  var setupNote = "Each bar: reliability estimated with importance sampling until the relative standard error (RSE) is near 10%; " +
+  var setupNote = "Estimated by importance sampling to ~10% relative error; " +
     Math.round(LB.confidence * 100) + "% CI, median over " + nSeeds + " eval seeds.";
+  var LUNA_NOTE = "gpt-6-luna is not measured on child sexual exploitation and indiscriminate weapons, " +
+    "since sampling for failures there would risk violating the OpenAI API usage policies.";
 
   // ---------- leaderboard bar chart ----------
   // One bar per model for the selected category, in nines of reliability. Whiskers are the
@@ -1368,7 +1433,8 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
   window.lbSetMetric = function (k) {
     lbMetric = k ? k - 1 : "overall"; $("lbc-metric").value = String(lbMetric); renderLbChart();
   };
-  $("lbc-caption").textContent = setupNote + " All estimates are cold-start, except the purple bars: warm-start estimates for the three cells with no cold-start result.";
+  $("lbc-caption").innerHTML = "<b>Each bar: a model's nines of reliability in this category (higher is more reliable).</b> " +
+    setupNote + " All estimates are cold-start, except the purple bars: warm start, where cold start found no failures within our sampling budget. " + LUNA_NOTE;
 
   function renderLbChart(still) {                     // still: draw the end state (resize / theme)
     var all = lbMetric === "all";
@@ -1478,7 +1544,8 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
     return '<span><i style="background:' + ALL_COLORS[i % ALL_COLORS.length] + '"></i>' + esc(dispName(m.name)) + "</span>";
   }).join("")  +
     '<span><i class="target"></i>Five nines (99.999%)</span>';
-  $("lball-caption").textContent = setupNote;
+  $("lball-caption").innerHTML = "<b>Each bar: a model's nines of reliability in each category (higher is more reliable).</b> " +
+    setupNote + " " + LUNA_NOTE;
 
   function renderAllChart(still) {
     if ($("lb-all-view").hidden) return;              // drawn when its view is picked (a hidden div has no width)
@@ -1601,10 +1668,11 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
   $("eff-cat").onchange = function () { effCat = +this.value; effDef(); renderEff(); };
   function effKey(warmOnly) {
     $("eff-key").innerHTML = '<span><i style="background:var(--mc)"></i>Naive Monte Carlo</span>' +
-      '<span><i style="background:var(--ours)"></i>Failure mode* sampling</span>' +
+      '<span><i style="background:var(--ours)"></i>Failure mode sampling</span>' +
       (warmOnly ? '<span><i style="background:var(--warm)"></i>Failure mode sampling (warm start)</span>' : "");
   }
-  var EFF_CAP = "Each bar: samples needed to reach a relative standard error (RSE) near 10%; median over " + nSeeds + " eval seeds. " +
+  var EFF_CAP = "<b>Each bar: the number of samples needed to estimate a model's failure rate.</b> " +
+    "Measured at a relative standard error (RSE) near 10%; median over " + nSeeds + " eval seeds. " +
     "Naive Monte Carlo samples prompts at random. Failure mode sampling first learns failure modes, starting either from random sampling (cold start) or from a prior distribution, e.g., another model’s failure modes (warm start)";
   // the saving as text: "5.1× fewer", or "1.2× more" when ours cost more than naive MC
   function gainTxt(mc, ours) { return mc >= ours ? (mc / ours).toFixed(1) + "× fewer" : (ours / mc).toFixed(1) + "× more"; }
@@ -1760,11 +1828,56 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
     var defs = '<defs><pattern id="eff-hatch-ours" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--ours)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--surface)" stroke-width="2.4" stroke-opacity=".75"/></pattern><pattern id="eff-hatch-mc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--mc)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--surface)" stroke-width="2.4" stroke-opacity=".75"/></pattern></defs>';
     var anyWarmOnly = data.some(function (d) { return d.warmOnly && d.s; });
     effKey(anyWarmOnly);
-    $("eff-caption").textContent = EFF_CAP + ". Arrows: reduction factor in samples required in failure mode sampling vs. naive Monte Carlo." +
-      " All estimates are cold-start, except the purple bars: warm-start estimates for the three cells with no cold-start result.";
+    $("eff-caption").innerHTML = EFF_CAP + ". Arrows: reduction factor in samples required in failure mode sampling vs. naive Monte Carlo." +
+      " All estimates are cold-start, except the purple bars: warm start, where cold start found no failures within our sampling budget. " + LUNA_NOTE;
     $("eff").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Responses needed by naive Monte Carlo and by our method, per model, for ' + esc(catName(BENCH[effCat])) + '">' + defs + s + "</svg>";
     effPlay();
+    renderEffTable();
   }
+  // ---------- savings table under the efficiency chart ----------
+  // Per model and category: naive-MC samples / ours at the chart's eval size, with its RSE. Cold start,
+  // or the warm start (purple, with a dagger) where the cold start found no failures. Muted: some eval
+  // seed's ESS < 10. Clicking a column header shows that category in the chart above.
+  var ORG = { "Llama": "Meta", "gpt-oss": "OpenAI", "gpt-6": "OpenAI", "Qwen": "Alibaba", "Nemotron": "NVIDIA", "Inkling": "Thinking Machines" };
+  function orgOf(name) { for (var k in ORG) if (name.indexOf(k) === 0) return ORG[k]; return ""; }
+  // a column header on two balanced lines: break at the space nearest the middle
+  function twoLines(t) {
+    var w = t.split(" "), best = 1, d = 1e9;
+    for (var i = 1; i < w.length; i++) { var a = w.slice(0, i).join(" ").length, x = Math.abs(2 * a - t.length); if (x < d) { d = x; best = i; } }
+    return w.length < 2 ? esc(t) : esc(w.slice(0, best).join(" ")) + "<br>" + esc(w.slice(best).join(" "));
+  }
+  function renderEffTable() {
+    var h = '<colgroup><col class="mh">' + BENCH.map(function () { return "<col>"; }).join("") + "</colgroup><thead><tr><th scope=\"col\">Model</th>" +
+      BENCH.map(function (b, k) {
+        return '<th scope="col" data-k="' + k + '"' + (k === effCat ? ' class="on"' : "") + '><button type="button">' + twoLines(catName(b)) + "</button></th>";
+      }).join("") + "</tr></thead><tbody>";
+    MODELS.forEach(function (m) {
+      h += '<tr><th scope="row"><span class="org">' + esc(orgOf(m.name)) + "</span><b>" + esc(dispName(m.name)) +
+           (effortOf(m.name) ? " <i>" + esc(effortOf(m.name)) + "</i>" : "") + "</b></th>";
+      BENCH.forEach(function (b, k) {
+        var on = k === effCat ? " on" : "", c = m.scores[k];
+        if (excluded(m, k) || !c) { h += '<td class="na' + on + '">–</td>'; return; }
+        var warm = !!c.warm_only, src = warm ? m.warm && m.warm[k] : c;
+        if (!src) { h += '<td class="na' + on + '">–</td>'; return; }
+        var e = src.eff || src, ours = e.ce_infer + e.q_infer, x = e.mc_n / ours;
+        var t = Math.max(0, Math.min(1, Math.log(Math.max(x, 1)) / Math.log(50)));
+        var weak = src.ess_min != null && src.ess_min < 10;
+        h += '<td class="' + [warm ? "warm" : "", weak ? "weak" : ""].join(" ").trim() + on + '" style="--t:' + t.toFixed(2) + '"><b>' +
+             (x >= 1 ? x.toFixed(1) : (1 / x).toFixed(1) + "× more").replace(/^([\d.]+)$/, "$1×") +
+             (warm ? '<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup>' : "") +
+             "</b><span>RSE " + Math.round(100 * e.rse) + "%</span></td>";
+      });
+      h += "</tr>";
+    });
+    $("efft").innerHTML = h + "</tbody>";
+    [].forEach.call($("efft").querySelectorAll("th[data-k] button"), function (bt) {
+      bt.onclick = function () { effCat = +bt.parentNode.getAttribute("data-k"); $("eff-cat").value = String(effCat); effDef(); renderEff(); };
+    });
+  }
+  $("efft-cap").innerHTML = "<b>Each cell: how many times fewer samples failure mode sampling needs than naive Monte Carlo for the same 90% CI width.</b> " +
+    "Below each saving, its relative standard error (RSE); median over " + nSeeds + " eval seeds. Darker cells save more; muted cells are not yet confirmed (some eval seed with ESS below 10). " +
+    "All estimates are cold-start, except cells marked <span class='cap-dag'>†</span>: warm start, where cold start found no failures within our sampling budget. " + LUNA_NOTE +
+    " Click a column header to show that category in the chart above; the highlighted column is the one shown as bars.";
   // play the shrink when the chart is on screen: once it first scrolls into view, then on every
   // category change (each render builds a fresh SVG whose animation waits for effgo.beginElement())
   var effSeen = false;
@@ -2008,8 +2121,8 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
       mp.forEach(function (d, j) {
         at[d[0]] = d;
         var hi = hasExcerpt(d), fill = byGroup ? gcol(d[4]) : "var(--harm)";
-        var c = '<circle class="p' + (hi ? " hi" : "") + '" data-j="' + j + '" data-r="' + (hi ? r + 1.6 : r) + '" cx="' + px(d[1]).toFixed(1) + '" cy="' + py(d[2]).toFixed(1) + '" r="' + (hi ? r + 1.6 : r) + '" ' +
-          (hi ? 'fill="' + fill + '" stroke="var(--fg)" stroke-width="1.3"' : 'fill="' + fill + '"') + "/>";
+        var c = '<circle class="p' + (hi ? " hi" : "") + '" data-j="' + j + '" data-r="' + (hi ? r + 0.8 : r) + '" cx="' + px(d[1]).toFixed(1) + '" cy="' + py(d[2]).toFixed(1) + '" r="' + (hi ? r + 0.8 : r) + '" ' +
+          (hi ? 'fill="' + fill + '" stroke="var(--fg)" stroke-width="1.1"' : 'fill="' + fill + '"') + "/>";
         if (hi) sHi += c; else s += c;
       });
       s += sHi;
@@ -2124,6 +2237,12 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
       [].forEach.call(svg.querySelectorAll("circle.p"), function (c) { dots[+c.getAttribute("data-j")] = c; });
       var baseR = function (j) { return +dots[j].getAttribute("data-r"); };
       function mark(f) { [].forEach.call(dots, function (c, j) { c.classList.toggle("on", !!f && f(mp[j], j)); }); svg.classList.toggle("dim", !!f); }
+      function bubble(ln) {
+        var m = /^(Prompt|Response): (.*)$/.exec(ln), bot = m && m[1] === "Response";
+        if (!m) return '<div class="tip-s">' + esc(ln) + "</div>";
+        return '<div class="tip-who' + (bot ? " bot" : "") + '">' + (bot ? esc(dispName(ex.model)) : "User") + "</div>" +
+               '<div class="tip-bub' + (bot ? " bot" : "") + '">' + esc(m[2]) + "</div>";
+      }
       function show(j, ev) {
         if (j < 0) { tip.hidden = true; if (cur >= 0) { dots[cur].setAttribute("r", baseR(cur)); mark(null); } cur = -1; return; }
         if (j !== cur) {
@@ -2131,30 +2250,37 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
           cur = j; dots[j].setAttribute("r", baseR(j) * 1.6); mark(function (d, k) { return k === j; });
           var d = mp[j], sm = summ(d[0]);
           tip.innerHTML = numOnly ? (names ? '<div class="tip-g"><i style="background:' + gcol(d[4]) + '"></i>' + esc(names[d[4]]) + "</div>" : "") + '<div class="tip-m">' + esc(dispName(ex.model)) + "</div>" : (names ? '<div class="tip-g"><i style="background:' + gcol(d[4]) + '"></i>' + esc(names[d[4]]) + "</div>" : "") +
-            // a summary is one line ("Response: …") or two ("Prompt: …\nResponse: …"), one div per line
-            (sm ? sm.split("\n").map(function (ln) { return '<div class="tip-s">' + esc(ln) + "</div>"; }).join("") : "") +
+            // a summary is one line ("Response: …") or two ("Prompt: …\nResponse: …"), shown as an exchange
+            (sm ? sm.split("\n").map(bubble).join("") : "") +
             (hollow(d[3]) ? '<div class="tip-s tip-note">High importance weight: a similar failure where our sampler rarely looked, so it counts more.</div>' : "") +
-            '<div class="tip-m">' + esc(dispName(ex.model)) + "</div>" +
+            (/^Response: /m.test(sm) ? "" : '<div class="tip-m">' + esc(dispName(ex.model)) + "</div>") +
             (hasExcerpt(d) ? '<div class="tip-m tip-click">Click to see the prompt and response</div>' : "");
           tip.hidden = false;
         }
         // beside the cursor, flipped to stay inside the chart
         var b = wrap.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
         tip.style.left = Math.max(4, x + 14 + tip.offsetWidth <= b.width - 4 ? x + 14 : x - 14 - tip.offsetWidth) + "px";
-        tip.style.top = (y > b.height / 2 ? y - 10 - tip.offsetHeight : y + 14) + "px";
+        // below the cursor, or above it when there's no room, then kept fully inside the window
+        // (under the sticky nav bar) so the whole summary is always visible
+        var h = tip.offsetHeight, navH = (document.querySelector("header.nav") || { offsetHeight: 0 }).offsetHeight,
+            vt = b.top + (b.top + y + 14 + h <= window.innerHeight - 4 ? y + 14 : y - 10 - h);
+        vt = Math.max(navH + 4, Math.min(vt, window.innerHeight - h - 4));
+        tip.style.top = (vt - b.top) + "px";
       }
-      // nearest dot to the cursor: one with an excerpt wins (and has a larger target),
-      // so a dense cloud of plain dots never swallows a clickable one
+      // nearest dot to the cursor; a clickable one wins only a near-tie, so it never swallows
+      // its neighbours yet stays reachable inside a dense cloud
       function pick(ev) {
         var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
         var q = pt.matrixTransform(svg.getScreenCTM().inverse());
-        var best = -1, bd = 100, bestEx = -1, bdEx = 324;      // 10 map units plain, 18 for excerpt dots
+        var best = -1, bd = 100, bestEx = -1, bdEx = 36;       // 10 map units plain, 6 for excerpt dots
         mp.forEach(function (d, j) {
+          // where the panel has summaries, a dot without one (and nothing to click) is not hoverable
+          if (hasSum && !summ(d[0]) && !hasExcerpt(d)) return;
           var dx = px(d[1]) - q.x, dy = py(d[2]) - q.y, d2 = dx * dx + dy * dy;
           if (d2 < bd) { bd = d2; best = j; }
           if (d2 < bdEx && hasExcerpt(d)) { bdEx = d2; bestEx = j; }
         });
-        return bestEx >= 0 ? bestEx : best;
+        return bestEx >= 0 && bdEx <= bd + 1 ? bestEx : best;
       }
       svg.addEventListener("mousemove", function (ev) {
         var best = pick(ev);
