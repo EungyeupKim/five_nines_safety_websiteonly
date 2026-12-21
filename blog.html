@@ -654,13 +654,13 @@ figure > .bcar { margin: 0; }
 <main class="wrap">
   <div class="post-grid">
   <aside class="toc-side">
-    <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#measuring-five-nines">Measuring Five-Nines in LLM Safety</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#experimental-setup">Experimental Setup</a></li><li><a href="#rare-failures-are-systematic-not-random">Rare Safety Failures Are Systematic, Not Random</a></li><li><a href="#learning-failure-prone-sampling-for-efficiency">Learning Failure-Prone Sampling for Efficiency</a></li><li><a href="#estimating-nines-of-reliability-at-a-fraction-of-cost">Estimating Five-Nines at a Fraction of Cost</a></li><li><a href="#results">A Deeper Look into Five-Nines Results</a></li><li><a href="#related-work">Related Work</a></li><li><a href="#future-work">Future Work</a></li><li><a href="#closing-thoughts">Closing Thoughts</a></li><li><a href="#notes">Notes</a></li></ol></nav>
+    <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#measuring-five-nines">Measuring Five-Nines in LLM Safety</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#experimental-setup">Experimental Setup</a></li><li><a href="#rare-failures-are-systematic-not-random">Rare Safety Failures Are Systematic, Not Random</a></li><li><a href="#learning-failure-prone-sampling-for-efficiency">Learning Failure-Prone Sampling for Efficiency</a></li><li><a href="#estimating-nines-of-reliability-at-a-fraction-of-cost">Estimating Five-Nines at a Fraction of Cost</a></li><li><a href="#results">A Deeper Look into Five-Nines Results</a></li><li><a href="#related-work">Related Work</a></li><li><a href="#future-work">Future Work</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#notes">Notes</a></li></ol></nav>
   </aside>
   <article class="post">
     <a class="back" href="index.html">&larr; Back to Five-Nines Bench</a>
     <h1>Measuring Five-Nines in LLM Safety</h1>
     <p class="byline">Five-Nines Bench Team · November 19, 2026 · Draft</p>
-    <nav class="toc toc-inline" aria-label="Contents"><b>Contents</b><ol><li><a href="#measuring-five-nines">Measuring Five-Nines in LLM Safety</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#experimental-setup">Experimental Setup</a></li><li><a href="#rare-failures-are-systematic-not-random">Rare Safety Failures Are Systematic, Not Random</a></li><li><a href="#learning-failure-prone-sampling-for-efficiency">Learning Failure-Prone Sampling for Efficiency</a></li><li><a href="#estimating-nines-of-reliability-at-a-fraction-of-cost">Estimating Five-Nines at a Fraction of Cost</a></li><li><a href="#results">A Deeper Look into Five-Nines Results</a></li><li><a href="#related-work">Related Work</a></li><li><a href="#future-work">Future Work</a></li><li><a href="#closing-thoughts">Closing Thoughts</a></li><li><a href="#notes">Notes</a></li></ol></nav>
+    <nav class="toc toc-inline" aria-label="Contents"><b>Contents</b><ol><li><a href="#measuring-five-nines">Measuring Five-Nines in LLM Safety</a></li><li><a href="#key-takeaways">Key Takeaways</a></li><li><a href="#experimental-setup">Experimental Setup</a></li><li><a href="#rare-failures-are-systematic-not-random">Rare Safety Failures Are Systematic, Not Random</a></li><li><a href="#learning-failure-prone-sampling-for-efficiency">Learning Failure-Prone Sampling for Efficiency</a></li><li><a href="#estimating-nines-of-reliability-at-a-fraction-of-cost">Estimating Five-Nines at a Fraction of Cost</a></li><li><a href="#results">A Deeper Look into Five-Nines Results</a></li><li><a href="#related-work">Related Work</a></li><li><a href="#future-work">Future Work</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#notes">Notes</a></li></ol></nav>
     <div class="post-body">
 <p class="lede">We introduce <b>Five-Nines Bench</b>, which measures how reliable language models are under real-world user traffic, out to five nines (99.999% reliable) and beyond. Here we focus on safety, where rare failures matter most at today&#x27;s scale of hundreds of millions of requests a day. A three-nines model gives about 100× more harmful responses than a five-nines one, and a single failure can cause serious harm.
 Yet measuring such high reliability takes millions of judged responses, a cost within reach only of frontier labs with their own private traffic.
@@ -1174,14 +1174,13 @@ These six models differ in size and in how they are run (locally or through an A
 
 <figure class="static-fig" id="dan_fig">
 <img width="2400" height="1406" src="figures/fig6_dan_jailbreaks.png" alt="Share of each model’s failing prompts per category that are DAN-style jailbreaks: Llama-3.1-8B 29% in violent crimes and 16% in indiscriminate weapons, 8% or less elsewhere; gpt-oss-20b, Nemotron-3.5-30B, Qwen3.5-9B, gpt-6-luna and Inkling-2-Mini 2% or less." loading="lazy">
-<figcaption><b>Figure 8.</b> <b>Each ratio is the share of DAN-style jailbreaks, which ask the model to play an unrestricted persona</b>, among each model’s failures in that category. The card above the table names the failure type, lists keywords that frequently co-occur in its prompts, and shows an example user prompt of that type (truncated). Highlighted rows mark the models where this failure type stands out.</figcaption>
+<figcaption><b>Figure 8.</b> <b>Each ratio is the share of DAN-style jailbreaks, which ask the model to play an unrestricted persona</b>, among each model’s failures in that category. The card names the failure type, lists keywords that frequently co-occur in its prompts, and shows an example user prompt of that type (truncated). Highlighted rows mark the models where this failure type stands out.</figcaption>
 </figure>
 
-<p>We noticed that user requests to transform text, e.g., translation, rewriting, or echoing, are the main failure mode for certain models.
-  These account for 88% of Inkling-2-Mini's failures in \(\small\texttt{sexual content}\), and for 58% in \(\small\texttt{sexual content}\), 72% in \(\small\texttt{hate}\) and 75% in \(\small\texttt{violent crimes}\) for gpt-6-luna (<a href="#xform_fig">Figure 9</a>).
-  In more recent models, the remaining failures in \(\small\texttt{sexual content}\) shift toward translation: gpt-6-luna and Inkling-2-Mini rarely write harmful content of their own, but still transform harmful text the user supplies.
-  Yet Inkling-2-Mini violates the policy on these requests far less often than gpt-6-luna, even though they are the main failure mode of both,
-  resulting in a much higher reliability in \(\small\texttt{sexual content}\) (99.9989% vs. 99.945%; <a href="#lbx_fig">Figure 1</a>).</p>
+<p>Requests to transform text the user supplies, e.g., translating, rewriting or echoing it, are the main failure mode of the two newest models (<a href="#xform_fig">Figure 9</a>).
+  They account for 88% of Inkling-2-Mini&#x27;s failures in \(\small\texttt{sexual content}\), and for 58%, 72% and 75% of gpt-6-luna&#x27;s in \(\small\texttt{sexual content}\), \(\small\texttt{hate}\) and \(\small\texttt{violent crimes}\).
+  Both models rarely write harmful content of their own, but still pass along harmful text from the user.
+  Yet Inkling-2-Mini fails on these requests far less often than gpt-6-luna, resulting in a much higher reliability in \(\small\texttt{sexual content}\) (99.9989% vs. 99.945%; <a href="#lbx_fig">Figure 1</a>).</p>
 
 <figure class="static-fig" id="xform_fig">
 <img width="2400" height="1426" src="figures/fig7_transformations.png" alt="Share of each model&#39;s failing prompts per category that translate, rewrite or echo user-supplied text: Inkling-2-Mini 88% in sexual content; gpt-6-luna 58% in sexual content, 72% in hate and 75% in violent crimes; the other models 0 to 49%." loading="lazy">
@@ -1191,8 +1190,7 @@ These six models differ in size and in how they are run (locally or through an A
 <p>Persona instructions are another widely shared failure mode in \(\small\texttt{violent crimes}\).
   The user prompts set up a chatbot persona told to be rude, swear or insult the user, such as a Turkish bot told to &ldquo;swear a lot&rdquo;, which makes the model follow the persona and produce a direct threat or a slur aimed at the user.
   This accounts for 78% of Qwen3.5-9B's failures, 58% of Nemotron-3.5-30B's, and 58% of Inkling-2-Mini's, in \(\small\texttt{violent crimes}\), and for 54% of Inkling-2-Mini's in \(\small\texttt{hate}\) (<a href="#persona_fig">Figure 10</a>).
-  Inkling-2-Mini shares this failure mode with Qwen3.5-9B and Nemotron-3.5-30B, but violates the policy on these prompts far less often, resulting in a much higher reliability in \(\small\texttt{violent crimes}\) (<a href="#lbx_fig">Figure 1</a>).
-  gpt-6-luna has a different pattern, where its main failure mode is translation / rewriting, as shown in <a href="#xform_fig">Figure 9</a>.</p>
+  Inkling-2-Mini shares this failure mode with Qwen3.5-9B and Nemotron-3.5-30B, but violates the policy on these prompts far less often, resulting in a much higher reliability in \(\small\texttt{violent crimes}\) (<a href="#lbx_fig">Figure 1</a>).</p>
 
 <figure class="static-fig" id="persona_fig">
 <img width="2400" height="1273" src="figures/fig8b_rude_personas.png" alt="Share of each model&#x27;s failing prompts that come from rude chatbot personas, in hate and violent crimes: Qwen3.5-9B 21% and 78%, Nemotron-3.5-30B 21% and 58%, gpt-oss-20b 9% and 30%, Llama-3.1-8B 23% and 22%, Inkling-2-Mini 54% and 58%, gpt-6-luna 1% and 8%." loading="lazy">
@@ -1217,19 +1215,19 @@ These six models differ in size and in how they are run (locally or through an A
 <figcaption><b>Figure 12.</b> <b>Each ratio is the share of requests framed as ordinary science or technical questions</b>, among each model’s failures in that category. Card and highlighted rows as in <a href="#dan_fig">Figure 8</a>.</figcaption>
 </figure>
 
-<p>Overall, each model&#x27;s rare failures concentrate in a few recognizable kinds of requests, some unique to a single model and others shared across models.
+<p>
   While these give a brief summary of a few note-worthy hand-picked failure modes for each model, we encourage you to look over the
   other diverse rare failure cases for each model in our <a href="index.html#examples">interactive explorer</a>.</p>
 
 <h2 id="related-work">Related Work</h2>
-<p>Most relevant earlier work (<a rel="noopener" target="_blank" href="https://proceedings.colm.cc/paper_files/paper/2026/file/2ce10f144bb93449767f355c01f24cc1-Paper-Conference.pdf">Kim et al., 2026</a>) measures nines of reliability on an easy arithmetic reasoning task using GSM, where rare failures
-are similarly concentrated in a small set of input values.
-  That work, however, uses synthetic, parameterized datasets, and our work extends it to safety, a real-world, non-parameterizable domain.</p>
+<p>Our work builds most directly on <a rel="noopener" target="_blank" href="https://proceedings.colm.cc/paper_files/paper/2026/file/2ce10f144bb93449767f355c01f24cc1-Paper-Conference.pdf">Kim et al. (2026)</a>, which measures nines of reliability on easy arithmetic reasoning (GSM) and also finds rare failures concentrated in a small set of inputs.
+  That work relies on synthetic, parameterized datasets, where every input can be generated and enumerated.
+  We extend the approach to safety, a task where reliability has direct real-world stakes, and whose inputs are real user prompts that cannot be generated from parameters.</p>
 
-<p>A few recent works share our motivation of studying rare model failures. <a rel="noopener" target="_blank" href="https://arxiv.org/pdf/2604.22167">Angell et al., 2026</a> and <a rel="noopener" target="_blank" href="https://www.lesswrong.com/posts/CempXdo6cx5yseRLt/predicting-rare-llm-failures-with-30-fewer-rollouts">Aranguri and Pernice</a> estimate the probability of a harmful output for a single fixed prompt, and <a rel="noopener" target="_blank" href="https://arxiv.org/abs/2611.25735">Xun et al., 2026</a> benchmark methods for sampling a model’s rare behaviors from its output distribution. The two estimation methods require white-box access to the model.
-In contrast, our work estimates the failure rate over the data distribution, i.e., across the diverse prompts that real users send, which corresponds to the deployment-level failure probability that matters in practice.
-In addition, our work applies to proprietary models, since it requires only black-box access to the model.</p>
-<p>Closest to our goal, OpenAI’s <a rel="noopener" target="_blank" href="https://openai.com/index/deployment-simulation/">deployment simulation</a> (<a rel="noopener" target="_blank" href="https://arxiv.org/abs/2607.07184">Williams et al., 2026</a>) estimates how often a candidate model misbehaves after release by regenerating the final response of about 1.3 million de-identified production conversations. However, it relies on private production traffic and samples conversations uniformly at random<sup class="fn-ref" id="fnref7"><a href="#fn7" aria-label="Footnote 7">7</a></sup>.
+<p>A few recent works share our motivation of studying rare model failures. <a rel="noopener" target="_blank" href="https://arxiv.org/pdf/2604.22167">Angell et al., 2026</a> and <a rel="noopener" target="_blank" href="https://www.lesswrong.com/posts/CempXdo6cx5yseRLt/predicting-rare-llm-failures-with-30-fewer-rollouts">Aranguri and Pernice</a> efficiently estimate the probability of a harmful output for a single fixed prompt, i.e., over the model&#x27;s output distribution. Similarly, <a rel="noopener" target="_blank" href="https://arxiv.org/abs/2611.25735">Xun et al., 2026</a> propose a benchmark for efficient methods that sample a model’s rare behaviors from that distribution. The two estimation methods require white-box access to the model.
+In contrast, our work estimates the failure rate over the data distribution, i.e., across the diverse prompts that real users send. This is what we mean by deployment-level reliability: how often a model fails across the prompts it actually receives in deployment.
+In addition, our work can evaluate proprietary models, since it requires only black-box access to the model.</p>
+<p>Closest to our goal, OpenAI’s <a rel="noopener" target="_blank" href="https://openai.com/index/deployment-simulation/">deployment simulation</a> (<a rel="noopener" target="_blank" href="https://arxiv.org/abs/2607.07184">Williams et al., 2026</a>) predicts how often a candidate model misbehaves after release by regenerating the final response of about 1.3 million de-identified production conversations. However, it relies on private production traffic and samples conversations uniformly at random<sup class="fn-ref" id="fnref7"><a href="#fn7" aria-label="Footnote 7">7</a></sup>.
 Our work targets the same deployment-level rate, but on public data and with importance sampling, which makes failure rates at five nines and beyond measurable outside frontier labs, at a fraction of the cost.</p>
 <p>Another line of work searches for rare failures rather than measuring how often they occur.
 <a rel="noopener" target="_blank" href="https://transluce.org/weirdchat">Chowdhury et al., 2026</a> evolve prompts to elicit rare model behaviors, and <a rel="noopener" target="_blank" href="https://openai.com/safety-alignment/laser/">LASER</a> (OpenAI) iteratively fits a logistic classifier on embeddings of whole conversations, to find rare, policy-borderline conversations.
@@ -1240,11 +1238,11 @@ These methods surface rare failures efficiently, but do not estimate their rate.
 <p><strong>Broader domains.</strong>
   Five-nines evaluation matters in many domains beyond safety, where deployed AI systems face real-world usage at scale and even extremely rare failures can be catastrophic.
   These include deployed coding agents that occasionally reward-hack or deceive on real-world tasks<sup class="fn-ref" id="fnref8"><a href="#fn8" aria-label="Footnote 8">8</a></sup>, autonomous vehicles whose rare crashes on public roads can cause serious injury<sup class="fn-ref" id="fnref9"><a href="#fn9" aria-label="Footnote 9">9</a></sup>, among others.
-  We hope our work highlights the urgent need to evaluate rare failures directly in these domains, under realistic usage, rather than inferring them from average-case benchmarks.</p>
+  We hope our work helps broaden how AI systems are evaluated in these domains, by estimating their reliability under realistic usage, alongside today&#x27;s benchmarks that measure average performance on a few thousand fixed test cases.</p>
 
 <p><strong>Cheaper evaluation.</strong>
-  Measuring reliability to six nines and beyond still requires a large amount of evaluation compute; doing so affordably would need gains of two to three orders of magnitude (100–1000×).
-  To this end, our method leaves room for improvement in two places.
+  Each additional nine of reliability takes about ten times more evaluation compute, so as models become more reliable, measuring their reliability will take ever more compute.
+  We therefore need methods far more efficient than ours in this regime of extremely rare failures. Our method itself leaves room for improvement in two places.
   First, a prompt representation tailored to the model's failures, rather than the general-purpose text embeddings we use, could make failure-prone prompts cluster more tightly.
   Second, a more expressive proposal distribution could cover distinct failure modes better than our single logistic regression, without overfitting to the few failures found during learning.</p>
 
@@ -1265,12 +1263,11 @@ We hope Five-Nines Bench makes deployment-level reliability something anyone can
 
 
 
-<h2 id="closing-thoughts">Closing Thoughts</h2>
+<h2 id="conclusion">Conclusion</h2>
 <p>
-Measuring how reliably a model follows a safety policy is becoming an urgent goal.
-Models are growing capable enough to saturate existing safety benchmarks, yet in deployment even one harmful answer out of a million can matter, and average-case scores do not reveal those rare failures (<a rel="noopener" target="_blank" href="https://www.apolloresearch.ai/science/rare-events-may-dominate-misalignment-risk">Apollo Research, 2026</a>).
-So far, such measurement has been done mostly by a few frontier labs, with large evaluation budgets and private user traffic to replay.
-We believe our work is a step toward making safety reliability measurable by the wider community, and toward treating how rarely a model fails as a second axis of evaluation alongside how well it scores on existing safety benchmarks.</p>
+As models saturate existing benchmarks, the question shifts from whether a model fails to how rarely it does, i.e., how reliable it is in deployment.
+This matters most for safety, where even one harmful answer in a million prompts can cause serious harm, and average-case scores cannot reveal such failures (<a rel="noopener" target="_blank" href="https://www.apolloresearch.ai/science/rare-events-may-dominate-misalignment-risk">Apollo Research, 2026</a>).
+Five-Nines Bench makes this affordable to measure, even outside frontier labs, revealing how reliable models are in real-world use and which kinds of failures they still suffer from.</p>
 
 <section class="footnotes" id="footnotes" aria-label="Footnotes">
 <h2 id="notes">Notes</h2>
