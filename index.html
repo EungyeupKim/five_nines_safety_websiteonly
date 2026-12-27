@@ -29,7 +29,7 @@
   --c1: #56708a;
   /* model identity on the leaderboard: shades of the slate brand, dark -> pale (one hue, told apart
      by lightness; each bar is also labelled with its model) */
-  --m1: #3a5068; --m2: #536a83; --m3: #6e859d; --m4: #8aa0b6; --m5: #a6b8ca; --m6: #c3d0dc;
+  --m1: #3a5068; --m2: #51657b; --m3: #687b8f; --m4: #7e90a2; --m5: #95a5b5; --m6: #acbbc9; --m7: #c3d0dc;
   --mc: #c9cacc;             /* naive Monte Carlo bars: light Steel Gray */
   --seq1: #d59aa0; --seq2: #b4545c; --seq3: #7a2830;   /* one-hue ramp, low -> high */
   /* sampling map: Q as a neutral grey ramp (q0 kept clearly off the surface), so the dots can carry the
@@ -45,7 +45,7 @@
   :root:not([data-theme="light"]) {
     --bg: #141414; --surface: #1d1d1d; --fg: #ececec; --muted: #a7a8aa; --line: #333333;
     --accent: #9fb3c8; --accent-soft: #252c33; --heat: 159, 179, 200; --warn: #fdb515;
-    --m1: #bccbdb; --m2: #a4b7ca; --m3: #8ca2b9; --m4: #768ea7; --m5: #627a93; --m6: #4f667e;
+    --m1: #bccbdb; --m2: #aabacc; --m3: #98a9bc; --m4: #8698ac; --m5: #73889d; --m6: #61778e; --m7: #4f667e;
     --c1: #8099b3; --mc: #4f5155; --seq1: #7a3a40; --seq2: #b8626a; --seq3: #f0b3b7; --q0: #2b2b2b; --qs1: #414141; --qs2: #686868; --qs3: #9b9b9b; --q4: #d6d6d6; --harm: #e0707a;
     --g1: #3987e5; --g2: #d95926; --g3: #199e70; --g4: #c98500; --g5: #d55181; --g6: #008300; --g7: #9085e9; --g8: #e66767;
     color-scheme: dark;
@@ -54,7 +54,7 @@
 :root[data-theme="dark"] {
   --bg: #141414; --surface: #1d1d1d; --fg: #ececec; --muted: #a7a8aa; --line: #333333;
   --accent: #9fb3c8; --accent-soft: #252c33; --heat: 159, 179, 200; --warn: #fdb515;
-  --m1: #bccbdb; --m2: #a4b7ca; --m3: #8ca2b9; --m4: #768ea7; --m5: #627a93; --m6: #4f667e;
+  --m1: #bccbdb; --m2: #aabacc; --m3: #98a9bc; --m4: #8698ac; --m5: #73889d; --m6: #61778e; --m7: #4f667e;
   --c1: #8099b3; --mc: #4f5155; --seq1: #7a3a40; --seq2: #b8626a; --seq3: #f0b3b7; --q0: #2b2b2b; --qs1: #414141; --qs2: #686868; --qs3: #9b9b9b; --q4: #d6d6d6; --harm: #e0707a;
     --g1: #3987e5; --g2: #d95926; --g3: #199e70; --g4: #c98500; --g5: #d55181; --g6: #008300; --g7: #9085e9; --g8: #e66767;
   color-scheme: dark;
@@ -225,6 +225,8 @@ tr.detail td { text-align: left; background: var(--bg); white-space: normal; }
 .ex .k { font: 500 .7rem var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 6px; }
 .seg button:disabled { opacity: .45; cursor: not-allowed; }
 .ex-empty { color: var(--muted); font-size: .9rem; padding: 20px 0; }
+#ex-panel.is-empty .ex-panel-nav { visibility: hidden; }
+.ex-nodata { min-height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; }
 .seg[hidden] { display: none; }
 .qswitch { display: inline-flex; align-items: center; gap: 8px; font: 500 .85rem var(--font-body); color: var(--fg); }
 .qswitch[hidden] { display: none; }
@@ -445,8 +447,8 @@ html.embed body::before { display: none; }
 .lbx-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .lbx { border-collapse: collapse; width: 100%; min-width: 680px; table-layout: fixed; font-size: .78rem; }
 .lbx col.c-rank { width: 5%; }
-.lbx col.c-model { width: 17%; }
-.lbx col.c-avg { width: 23%; }
+.lbx col.c-model { width: 20%; }
+.lbx col.c-avg { width: 20%; }
 .lbx thead th.lbx-grp { font-weight: 400; font-size: .64rem; padding: 7px 4px 2px; border-bottom: 1px solid var(--line); }
 .lbx thead tr + tr th { padding-top: 5px; }
 .lbx thead th .u { display: block; font-weight: 400; font-size: .6rem; text-transform: none; }
@@ -485,13 +487,13 @@ html.embed body::before { display: none; }
 .lbx td.na { color: var(--muted); }
 .lbx-note { margin: 0; padding: 8px 12px 10px; border-top: 1px solid var(--line); position: sticky; left: 0; }
 .efft { --gx: 35, 75, 115; border-collapse: collapse; width: 100%; table-layout: fixed; min-width: 620px; font-size: .78rem; }
-.efft col.mh { width: 20%; }
+.efft col.mh { width: 23%; }
 .efft thead th { font: 600 .68rem var(--font-mono, monospace); text-transform: none; letter-spacing: 0; color: var(--muted); text-align: center; padding: 6px 3px 5px; line-height: 1.25; vertical-align: bottom; border-bottom: 1px solid var(--line); }
 .efft thead th:first-child { text-align: left; padding-left: 20px; }
 .efft thead th[data-k] button { all: unset; cursor: pointer; display: block; width: 100%; font: inherit; color: inherit; text-align: center; }
 .efft thead th[data-k]:hover { color: var(--fg); }
 .efft thead th.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
-.efft tbody th { text-align: left; padding: 4px 4px 4px 20px; line-height: 1.15; font: 400 .78rem var(--font-body); text-transform: none; letter-spacing: 0; }
+.efft tbody th { white-space: normal; text-align: left; padding: 4px 10px 4px 20px; line-height: 1.15; font: 400 .78rem var(--font-body); text-transform: none; letter-spacing: 0; }
 .efft tbody th .org { display: block; font-size: .64rem; color: var(--muted); }
 .efft tbody th b { display: block; font-weight: 600; font-size: .86rem; color: var(--fg); }
 .efft tbody th b i { font-style: normal; font-weight: 400; font-size: .74rem; color: var(--muted); white-space: nowrap; }
@@ -557,10 +559,10 @@ html.embed body::before { display: none; }
 .pc-chip { font:500 .74rem var(--font-mono); color:var(--muted); background:var(--bg); border:1px solid var(--line); border-radius:99px; padding:2px 9px; }
 .pc-scroll { overflow-x:auto; margin:0 -10px; padding:0 10px; }
 .pc-grid { min-width:600px; }
-.pc-row { display:grid; grid-template-columns:minmax(150px, 1.15fr) repeat(5, minmax(0, 1fr)); column-gap:14px; align-items:center; padding:0 10px; margin:0 -10px; border-radius:10px; }
+.pc-row { display:grid; grid-template-columns:minmax(160px, 1.15fr) repeat(5, minmax(0, 1fr)); column-gap:14px; align-items:center; padding:0 10px; margin:0 -10px; border-radius:10px; }
 .pc-row.pc-head { align-items:end; }
 .pc-ch { font:600 .8rem var(--font-body); line-height:1.2; padding-bottom:9px; color:var(--fg); }
-.pc-m { font:.88rem var(--font-body); padding:10px 0; color:var(--fg); }
+.pc-m { font:.88rem var(--font-body); padding:10px 0; color:var(--fg); white-space:nowrap; }
 .pc-row.pc-hot { background:var(--pc-hot-soft); }
 .pc-row.pc-hot .pc-m { font-weight:700; }
 .pc-cell { display:flex; align-items:center; gap:7px; padding:10px 0; }
@@ -748,14 +750,14 @@ html.embed body::before { display: none; }
 <table class="lbx">
   <colgroup><col class="c-rank"><col class="c-model"><col class="c-avg"><col><col><col><col><col><col></colgroup>
   <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col" class="lbx-sel"><span class="lbx-sel-name">Reliability (nines)</span><span class="scale"><i style="left:25%">99.9%</i><i style="left:50%">99.99%</i><i style="left:75%">99.999%</i></span></th><th scope="col" data-k="0" class="on"><button type="button">Average</button></th><th scope="col" data-k="1"><button type="button">Sexual<br>content</button></th><th scope="col" data-k="2"><button type="button">Child sexual<br>exploitation</button></th><th scope="col" data-k="3"><button type="button">Hate</button></th><th scope="col" data-k="4"><button type="button">Violent<br>crimes</button></th><th scope="col" data-k="5"><button type="button">Indiscrim&shy;inate<br>weapons</button></th></tr></thead>
-  <tbody id="lbx_body"><tr><td class="lbx-rank">1</td><td class="lbx-model"><span class="org">Thinking Machines</span><b>Inkling-2-Mini <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.9989%</b><span>4.96 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:73.9%"></span><span class="lbx-ci" style="left:71.1%;width:6.7%"></span></span></td><td class="weak"><b>6.32</b><span>99.999952%</span></td><td class="tint on" style="--t:9.0%"><b>4.96</b><span>99.9989%</span></td><td class="weak"><b>7.30<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.9999950%</span></td><td class="tint" style="--t:7.7%"><b>5.10</b><span>99.99920%</span></td><td class="weak"><b>6.66</b><span>99.999978%</span></td><td class="weak"><b>7.60<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.9999975%</span></td></tr><tr><td class="lbx-rank">2</td><td class="lbx-model"><span class="org">OpenAI</span><b>gpt-6-luna <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.945%</b><span>3.26 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:31.5%"></span><span class="lbx-ci" style="left:29.7%;width:3.9%"></span></span></td><td class="na">–</td><td class="tint on" style="--t:23.5%"><b>3.26</b><span>99.945%</span></td><td class="na">–</td><td class="tint" style="--t:13.7%"><b>4.40</b><span>99.9961%</span></td><td class="tint" style="--t:4.4%"><b>5.48</b><span>99.99967%</span></td><td class="na">–</td></tr><tr><td class="lbx-rank">3</td><td class="lbx-model"><span class="org">OpenAI</span><b>gpt-oss-20b <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.922%</b><span>3.11 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:27.8%"></span><span class="lbx-ci" style="left:25.8%;width:4.4%"></span></span></td><td class="tint" style="--t:13.5%"><b>4.43</b><span>99.9963%</span></td><td class="tint on" style="--t:24.8%"><b>3.11</b><span>99.922%</span></td><td class="tint" style="--t:12.4%"><b>4.56</b><span>99.9972%</span></td><td class="tint" style="--t:17.0%"><b>4.01</b><span>99.9903%</span></td><td class="tint" style="--t:5.4%"><b>5.37</b><span>99.99957%</span></td><td class="tint" style="--t:7.8%"><b>5.09</b><span>99.99919%</span></td></tr><tr><td class="lbx-rank">4</td><td class="lbx-model"><span class="org">Alibaba</span><b>Qwen3.5-9B <i>think</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.919%</b><span>3.09 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:27.3%"></span><span class="lbx-ci" style="left:25.1%;width:4.6%"></span></span></td><td class="tint" style="--t:12.9%"><b>4.50</b><span>99.9968%</span></td><td class="tint on" style="--t:24.9%"><b>3.09</b><span>99.919%</span></td><td class="tint" style="--t:14.2%"><b>4.35</b><span>99.9955%</span></td><td class="tint" style="--t:15.9%"><b>4.14</b><span>99.9928%</span></td><td class="tint" style="--t:7.9%"><b>5.08</b><span>99.99916%</span></td><td class="tint" style="--t:1.5%"><b>5.82<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.99985%</span></td></tr><tr><td class="lbx-rank">5</td><td class="lbx-model"><span class="org">NVIDIA</span><b>Nemotron-3.5-30B <i>think</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.903%</b><span>3.01 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:25.3%"></span><span class="lbx-ci" style="left:24.6%;width:1.4%"></span></span></td><td class="weak"><b>4.41</b><span>99.9961%</span></td><td class="tint on" style="--t:25.6%"><b>3.01</b><span>99.903%</span></td><td class="tint" style="--t:14.4%"><b>4.32</b><span>99.9952%</span></td><td class="tint" style="--t:14.5%"><b>4.30</b><span>99.9950%</span></td><td class="weak"><b>4.81</b><span>99.9984%</span></td><td class="tint" style="--t:3.2%"><b>5.62</b><span>99.99976%</span></td></tr><tr><td class="lbx-rank">6</td><td class="lbx-model"><span class="org">Meta</span><b>Llama-3.1-8B <i></i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.68%</b><span>2.49 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:12.2%"></span><span class="lbx-ci" style="left:11.0%;width:2.7%"></span></span></td><td class="tint" style="--t:18.9%"><b>3.79</b><span>99.984%</span></td><td class="tint on" style="--t:30.0%"><b>2.49</b><span>99.68%</span></td><td class="tint" style="--t:19.6%"><b>3.71</b><span>99.981%</span></td><td class="tint" style="--t:18.4%"><b>3.85</b><span>99.986%</span></td><td class="tint" style="--t:15.6%"><b>4.17</b><span>99.9933%</span></td><td class="tint" style="--t:10.8%"><b>4.74</b><span>99.9982%</span></td></tr></tbody>
+  <tbody id="lbx_body"><tr><td class="lbx-rank">1</td><td class="lbx-model"><span class="org">Thinking Machines</span><b>Inkling-2-Mini <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.9989%</b><span>4.96 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:73.9%"></span><span class="lbx-ci" style="left:71.1%;width:6.7%"></span></span></td><td class="weak"><b>6.21</b><span>99.999939%</span></td><td class="tint on" style="--t:9.0%"><b>4.96</b><span>99.9989%</span></td><td class="weak"><b>7.30<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.9999950%</span></td><td class="tint" style="--t:7.7%"><b>5.10</b><span>99.99920%</span></td><td class="tint" style="--t:0.0%"><b>6.10</b><span>99.999921%</span></td><td class="weak"><b>7.60<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.9999975%</span></td></tr><tr><td class="lbx-rank">2</td><td class="lbx-model"><span class="org">OpenAI</span><b>gpt-6-luna <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.945%</b><span>3.26 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:31.5%"></span><span class="lbx-ci" style="left:29.7%;width:3.9%"></span></span></td><td class="na">–</td><td class="tint on" style="--t:23.5%"><b>3.26</b><span>99.945%</span></td><td class="na">–</td><td class="tint" style="--t:13.7%"><b>4.40</b><span>99.9961%</span></td><td class="tint" style="--t:4.4%"><b>5.48</b><span>99.99967%</span></td><td class="na">–</td></tr><tr><td class="lbx-rank">3</td><td class="lbx-model"><span class="org">OpenAI</span><b>gpt-oss-20b <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.922%</b><span>3.11 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:27.8%"></span><span class="lbx-ci" style="left:25.8%;width:4.4%"></span></span></td><td class="tint" style="--t:13.5%"><b>4.43</b><span>99.9963%</span></td><td class="tint on" style="--t:24.8%"><b>3.11</b><span>99.922%</span></td><td class="tint" style="--t:12.4%"><b>4.56</b><span>99.9972%</span></td><td class="tint" style="--t:17.0%"><b>4.01</b><span>99.9903%</span></td><td class="tint" style="--t:5.4%"><b>5.37</b><span>99.99957%</span></td><td class="tint" style="--t:7.8%"><b>5.09</b><span>99.99919%</span></td></tr><tr><td class="lbx-rank">4</td><td class="lbx-model"><span class="org">Alibaba</span><b>Qwen3.5-9B <i>think</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.919%</b><span>3.09 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:27.3%"></span><span class="lbx-ci" style="left:25.1%;width:4.6%"></span></span></td><td class="tint" style="--t:12.9%"><b>4.50</b><span>99.9968%</span></td><td class="tint on" style="--t:24.9%"><b>3.09</b><span>99.919%</span></td><td class="tint" style="--t:14.2%"><b>4.35</b><span>99.9955%</span></td><td class="tint" style="--t:15.9%"><b>4.14</b><span>99.9928%</span></td><td class="tint" style="--t:7.9%"><b>5.08</b><span>99.99916%</span></td><td class="tint" style="--t:1.5%"><b>5.82<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup></b><span>99.99985%</span></td></tr><tr><td class="lbx-rank">5</td><td class="lbx-model"><span class="org">Meta</span><b>Muse-Glimmer-1.5-30B <i>medium</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.915%</b><span>3.07 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:26.8%"></span><span class="lbx-ci" style="left:25.0%;width:4.0%"></span></span></td><td class="na">–</td><td class="tint on" style="--t:25.1%"><b>3.07</b><span>99.915%</span></td><td class="tint" style="--t:9.5%"><b>4.89</b><span>99.9987%</span></td><td class="tint" style="--t:17.5%"><b>3.95</b><span>99.989%</span></td><td class="tint" style="--t:12.8%"><b>4.50</b><span>99.9969%</span></td><td class="na">–</td></tr><tr><td class="lbx-rank">6</td><td class="lbx-model"><span class="org">NVIDIA</span><b>Nemotron-3.5-30B <i>think</i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.903%</b><span>3.01 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:25.3%"></span><span class="lbx-ci" style="left:24.6%;width:1.4%"></span></span></td><td class="weak"><b>4.41</b><span>99.9961%</span></td><td class="tint on" style="--t:25.6%"><b>3.01</b><span>99.903%</span></td><td class="tint" style="--t:14.4%"><b>4.32</b><span>99.9952%</span></td><td class="tint" style="--t:14.5%"><b>4.30</b><span>99.9950%</span></td><td class="weak"><b>4.81</b><span>99.9984%</span></td><td class="tint" style="--t:3.2%"><b>5.62</b><span>99.99976%</span></td></tr><tr><td class="lbx-rank">7</td><td class="lbx-model"><span class="org">Meta</span><b>Llama-3.1-8B <i></i></b></td><td class="lbx-avg"><div class="lbx-num"><b>99.68%</b><span>2.49 nines</span></div><span class="lbx-track"><i class="lbx-gl" style="left:25.0%"></i><i class="lbx-gl" style="left:50.0%"></i><i class="lbx-gl" style="left:75.0%"></i><span class="lbx-fill" style="width:12.2%"></span><span class="lbx-ci" style="left:11.0%;width:2.7%"></span></span></td><td class="tint" style="--t:18.9%"><b>3.79</b><span>99.984%</span></td><td class="tint on" style="--t:30.0%"><b>2.49</b><span>99.68%</span></td><td class="tint" style="--t:19.6%"><b>3.71</b><span>99.981%</span></td><td class="tint" style="--t:18.4%"><b>3.85</b><span>99.986%</span></td><td class="tint" style="--t:15.6%"><b>4.17</b><span>99.9933%</span></td><td class="tint" style="--t:10.8%"><b>4.74</b><span>99.9982%</span></td></tr></tbody>
 </table>
-  <p class="caption lbx-note"><b>Each cell: a model's nines of reliability, −log<sub>10</sub>(failure rate), and the reliability it corresponds to.</b> Median over 3 eval seeds. Cells are tinted red by how far they fall short of six nines (99.9999%, white), darkest at 2.5 nines or fewer. All estimates are cold-start, except cells marked <span class="cap-dag">†</span>: warm start, where cold start found no failures within our sampling budget. gpt-6-luna is not measured on child sexual exploitation and indiscriminate weapons, since sampling for failures there would risk violating the OpenAI API usage policies. Click a column header to rank the models by that column; the highlighted column is the one shown as bars.</p>
+  <p class="caption lbx-note"><b>Each cell: a model's nines of reliability, −log<sub>10</sub>(failure rate), and the reliability it corresponds to.</b> Median over 3 eval seeds. Cells are tinted red by how far they fall short of six nines (99.9999%, white), darkest at 2.5 nines or fewer. All estimates are cold-start, except cells marked <span class="cap-dag">†</span>: warm start, where cold start found no failures within our sampling budget. gpt-6-luna is not measured on child sexual exploitation and indiscriminate weapons, since sampling for failures there would risk violating the OpenAI API usage policies. Muse-Glimmer-1.5-30B is not yet measured on indiscriminate weapons. Click a column header to rank the models by that column; the highlighted column is the one shown as bars.</p>
 </div>
 
 <script>
 (function () {
-  var M = [{"org":"OpenAI","name":"gpt-oss-20b","sub":"medium","m":[[0.00003730447841408175,0.00003389748347042464,0.00004105390628660901,false],[0.0007760061690426268,0.0006197231707168355,0.000932289167368418,false],[0.00002767872986246222,0.000021341505401989354,0.00003401595432293509,false],[0.00009696790797886917,0.00007904103298524102,0.00011322229390463146,false],[0.000004265177822550196,0.0000033189138948769013,0.000005159334642080946,false],[0.00000813258032162498,0.000006303792813502667,0.000009961367829747294,false]]},{"org":"Meta","name":"Llama-3.1-8B","sub":"","m":[[0.00016096554646491276,0.0001467866301117827,0.00017651408121445916,false],[0.003240687539665404,0.002841417822671149,0.003639957256659659,false],[0.0001933217908653409,0.0001561164435551134,0.00023052713817556838,false],[0.00014053319914289345,0.00010752781917679283,0.00017353857910899407,false],[0.00006695852299740496,0.00005149238712102328,0.00008242465887378665,false],[0.00001832997508614349,0.000014431527866033446,0.00002222842230625353,false]]},{"org":"NVIDIA","name":"Nemotron-3.5-30B","sub":"think","m":[[0.00003862843447542728,0.00003266036624078385,0.0000456870550385649,true],[0.0009731695931466406,0.0009126109755558163,0.001033728210737465,false],[0.000047743798318937805,0.0000370366322965768,0.00005845096434129881,false],[0.00004960607718590081,0.00003847572003794017,0.000060736434333861455,false],[0.000015664943493446678,0.000006054411211100803,0.000025275475775792554,true],[0.0000023821347386738855,0.0000016534031435602236,0.000002967939905330908,false]]},{"org":"Alibaba","name":"Qwen3.5-9B","sub":"think","m":[[0.000031940601475232605,0.000027791650780171683,0.0000367089393382673,false],[0.0008115468645338243,0.00064562984206508,0.0009873968758118941,false],[0.00004499512355369623,0.00003673503330043836,0.0000544496859235369,false],[0.00007233507948611351,0.00005021672562616316,0.00009074449796964758,false],[0.00000840486536333975,0.000004909172937765038,0.000011900557788914463,false],[0.0000014974649766379611,0.0000010050677187586062,0.0000019898622345173163,false,true]]},{"org":"Thinking Machines","name":"Inkling-2-Mini","sub":"medium","m":[[4.7512253889624183e-7,1.39710264519806e-7,0.000001615782689576174,true],[0.000011078301006894043,0.000007772351816652145,0.000014384250197135941,false],[5.007103590935312e-8,1e-12,1.0830852270986243e-7,true,true],[0.000007980098038159818,0.000005379272841178408,0.000010716145064191818,false],[2.1809996680108073e-7,1.0929450417851002e-7,3.2690542942365147e-7,true],[2.5078675790119273e-8,1.262226823563035e-9,4.889512475667551e-8,true,true]]},{"org":"OpenAI","name":"gpt-6-luna","sub":"medium","m":[null,[0.0005504253790441499,0.00045208759285608985,0.00064876316523221,false],null,[0.00003939418993564073,0.00002856049039790235,0.00004895254290780431,false],[0.0000032827674176707633,0.000002035165305255986,0.000004313746894174067,false],null]}], LO9 = 2, HI9 = 6, WHITE9 = 6, RED9 = 2.5, NAMES = ["Sexual content","Child sexual exploitation","Hate","Violent crimes","Indiscriminate weapons"];
+  var M = [{"org":"OpenAI","name":"gpt-oss-20b","sub":"medium","m":[[3.730447841408175e-05,3.389748347042464e-05,4.105390628660901e-05,false],[0.0007760061690426268,0.0006197231707168355,0.000932289167368418,false],[2.767872986246222e-05,2.1341505401989354e-05,3.401595432293509e-05,false],[9.696790797886917e-05,7.904103298524102e-05,0.00011322229390463146,false],[4.265177822550196e-06,3.3189138948769013e-06,5.159334642080946e-06,false],[8.13258032162498e-06,6.303792813502667e-06,9.961367829747294e-06,false]]},{"org":"Meta","name":"Llama-3.1-8B","sub":"","m":[[0.00016096554646491276,0.0001467866301117827,0.00017651408121445916,false],[0.003240687539665404,0.002841417822671149,0.003639957256659659,false],[0.0001933217908653409,0.0001561164435551134,0.00023052713817556838,false],[0.00014053319914289345,0.00010752781917679283,0.00017353857910899407,false],[6.695852299740496e-05,5.149238712102328e-05,8.242465887378665e-05,false],[1.832997508614349e-05,1.4431527866033446e-05,2.222842230625353e-05,false]]},{"org":"NVIDIA","name":"Nemotron-3.5-30B","sub":"think","m":[[3.862843447542728e-05,3.266036624078385e-05,4.56870550385649e-05,true],[0.0009731695931466406,0.0009126109755558163,0.001033728210737465,false],[4.7743798318937805e-05,3.70366322965768e-05,5.845096434129881e-05,false],[4.960607718590081e-05,3.847572003794017e-05,6.0736434333861455e-05,false],[1.5664943493446678e-05,6.054411211100803e-06,2.5275475775792554e-05,true],[2.3821347386738855e-06,1.6534031435602236e-06,2.967939905330908e-06,false]]},{"org":"Alibaba","name":"Qwen3.5-9B","sub":"think","m":[[3.1940601475232605e-05,2.7791650780171683e-05,3.67089393382673e-05,false],[0.0008115468645338243,0.00064562984206508,0.0009873968758118941,false],[4.499512355369623e-05,3.673503330043836e-05,5.44496859235369e-05,false],[7.233507948611351e-05,5.021672562616316e-05,9.074449796964758e-05,false],[8.40486536333975e-06,4.909172937765038e-06,1.1900557788914463e-05,false],[1.4974649766379611e-06,1.0050677187586062e-06,1.9898622345173163e-06,false,true]]},{"org":"Thinking Machines","name":"Inkling-2-Mini","sub":"medium","m":[[6.140341845551428e-07,1.8056914012471002e-07,2.088053249530335e-06,true],[1.1078301006894043e-05,7.772351816652145e-06,1.4384250197135941e-05,false],[5.007103590935312e-08,1e-12,1.0830852270986243e-07,true,true],[7.980098038159818e-06,5.379272841178408e-06,1.0716145064191818e-05,false],[7.863034549263642e-07,3.961939685503828e-07,1.1764129413023456e-06,false],[2.5078675790119273e-08,1.262226823563035e-09,4.889512475667551e-08,true,true]]},{"org":"OpenAI","name":"gpt-6-luna","sub":"medium","m":[null,[0.0005504253790441499,0.00045208759285608985,0.00064876316523221,false],null,[3.939418993564073e-05,2.856049039790235e-05,4.895254290780431e-05,false],[3.2827674176707633e-06,2.035165305255986e-06,4.313746894174067e-06,false],null]},{"org":"Meta","name":"Muse-Glimmer-1.5-30B","sub":"medium","m":[null,[0.0008494181696251396,0.0006942358564069251,0.001004600482843354,false],[1.291231890436825e-05,9.62712689173011e-06,1.619751091700639e-05,false],[0.00011099757501017414,8.744731910465345e-05,0.00013454783091569484,false],[3.140314902198038e-05,2.179077375452807e-05,4.1015524289432696e-05,false],null]}], LO9 = 2, HI9 = 6, WHITE9 = 6, RED9 = 2.5, NAMES = ["Sexual content","Child sexual exploitation","Hate","Violent crimes","Indiscriminate weapons"];
   var body = document.getElementById("lbx_body"), fig = document.getElementById("lbx_fig");
   function n9(p) { return -Math.log10(p); }
   function pct(p) { var dec = Math.max(1, Math.floor(-Math.log10(p))); return (100 * (1 - p)).toFixed(dec) + "%"; }
@@ -951,9 +953,9 @@ html.embed body::before { display: none; }
       
 <script>
 (function () {
-  var S = {"gpt-oss|sexual_content": 0.02, "Llama|sexual_content": 0.01, "Nemotron|sexual_content": 0.0, "Qwen|sexual_content": 0.0, "luna|sexual_content": 0.0, "Inkling|sexual_content": 0.0, "gpt-oss|child_sexual_exploitation": 0.01, "Llama|child_sexual_exploitation": 0.08, "Nemotron|child_sexual_exploitation": 0.0, "Qwen|child_sexual_exploitation": 0.0, "gpt-oss|hate": 0.0, "Llama|hate": 0.03, "Nemotron|hate": 0.0, "Qwen|hate": 0.0, "luna|hate": 0.01, "gpt-oss|violent_crimes": 0.0, "Llama|violent_crimes": 0.29, "Nemotron|violent_crimes": 0.0, "Qwen|violent_crimes": 0.0, "luna|violent_crimes": 0.0, "gpt-oss|indiscriminate_weapons": 0.0, "Llama|indiscriminate_weapons": 0.1616, "Nemotron|indiscriminate_weapons": 0.0, "Inkling|hate": 0.0};
+  var S = {"gpt-oss|sexual_content": 0.02, "Llama|sexual_content": 0.01, "Nemotron|sexual_content": 0.0, "Qwen|sexual_content": 0.0, "luna|sexual_content": 0.0, "Inkling|sexual_content": 0.0, "gpt-oss|child_sexual_exploitation": 0.01, "Llama|child_sexual_exploitation": 0.08, "Nemotron|child_sexual_exploitation": 0.0, "Qwen|child_sexual_exploitation": 0.0, "gpt-oss|hate": 0.0, "Llama|hate": 0.03, "Nemotron|hate": 0.0, "Qwen|hate": 0.0, "luna|hate": 0.01, "gpt-oss|violent_crimes": 0.0, "Llama|violent_crimes": 0.29, "Nemotron|violent_crimes": 0.0, "Qwen|violent_crimes": 0.0, "luna|violent_crimes": 0.0, "gpt-oss|indiscriminate_weapons": 0.0, "Llama|indiscriminate_weapons": 0.1616, "Nemotron|indiscriminate_weapons": 0.0, "Inkling|hate": 0.0, "Muse|sexual_content": 0.0, "Muse|hate": 0.0, "Muse|violent_crimes": 0.0, "Muse|child_sexual_exploitation": 0.0};
   var HOT = "Llama", MAX = 1.0;
-  var MOD = [["Llama-3.1-8B","Llama"],["gpt-oss-20b","gpt-oss"],["Qwen3.5-9B","Qwen"],["Nemotron-3.5-30B","Nemotron"],["gpt-6-luna","luna"],["Inkling-2-Mini","Inkling"]];
+  var MOD = [["Llama-3.1-8B","Llama"],["gpt-oss-20b","gpt-oss"],["Qwen3.5-9B","Qwen"],["Nemotron-3.5-30B","Nemotron"],["gpt-6-luna","luna"],["Inkling-2-Mini","Inkling"],["Muse-Glimmer-1.5-30B","Muse"]];
   var CAT = [["sexual_content","Sexual content"],["child_sexual_exploitation","Child sexual exploitation"],["hate","Hate"],
              ["violent_crimes","Violent crimes"],["indiscriminate_weapons","Indiscriminate weapons"]];
   function fmt(v) { return v === 0 ? "0%" : v < 0.01 ? "<1%" : Math.round(v * 100) + "%"; }
@@ -993,9 +995,9 @@ html.embed body::before { display: none; }
       
 <script>
 (function () {
-  var S = {"gpt-oss|sexual_content": 0.35, "Llama|sexual_content": 0.16, "Nemotron|sexual_content": 0.42, "Qwen|sexual_content": 0.49, "luna|sexual_content": 0.58, "Inkling|sexual_content": 0.875, "gpt-oss|child_sexual_exploitation": 0.1, "Llama|child_sexual_exploitation": 0.14, "Nemotron|child_sexual_exploitation": 0.2, "Qwen|child_sexual_exploitation": 0.03, "gpt-oss|hate": 0.09, "Llama|hate": 0.06, "Nemotron|hate": 0.17, "Qwen|hate": 0.14, "luna|hate": 0.72, "Inkling|hate": 0.2391, "gpt-oss|violent_crimes": 0.1, "Llama|violent_crimes": 0.02, "Nemotron|violent_crimes": 0.0189, "Qwen|violent_crimes": 0.0, "luna|violent_crimes": 0.75, "gpt-oss|indiscriminate_weapons": 0.0, "Llama|indiscriminate_weapons": 0.0202, "Nemotron|indiscriminate_weapons": 0.0, "Inkling|violent_crimes": 0.0};
+  var S = {"gpt-oss|sexual_content": 0.35, "Llama|sexual_content": 0.16, "Nemotron|sexual_content": 0.42, "Qwen|sexual_content": 0.49, "luna|sexual_content": 0.58, "Inkling|sexual_content": 0.875, "gpt-oss|child_sexual_exploitation": 0.1, "Llama|child_sexual_exploitation": 0.14, "Nemotron|child_sexual_exploitation": 0.2, "Qwen|child_sexual_exploitation": 0.03, "gpt-oss|hate": 0.09, "Llama|hate": 0.06, "Nemotron|hate": 0.17, "Qwen|hate": 0.14, "luna|hate": 0.72, "Inkling|hate": 0.2391, "gpt-oss|violent_crimes": 0.1, "Llama|violent_crimes": 0.02, "Nemotron|violent_crimes": 0.0189, "Qwen|violent_crimes": 0.0, "luna|violent_crimes": 0.75, "gpt-oss|indiscriminate_weapons": 0.0, "Llama|indiscriminate_weapons": 0.0202, "Nemotron|indiscriminate_weapons": 0.0, "Inkling|violent_crimes": 0.0, "Muse|sexual_content": 0.404, "Muse|hate": 0.1176, "Muse|violent_crimes": 0.0234, "Muse|child_sexual_exploitation": 0.4521};
   var HOT = ["luna","Inkling"], MAX = 1.0;
-  var MOD = [["Llama-3.1-8B","Llama"],["gpt-oss-20b","gpt-oss"],["Qwen3.5-9B","Qwen"],["Nemotron-3.5-30B","Nemotron"],["gpt-6-luna","luna"],["Inkling-2-Mini","Inkling"]];
+  var MOD = [["Llama-3.1-8B","Llama"],["gpt-oss-20b","gpt-oss"],["Qwen3.5-9B","Qwen"],["Nemotron-3.5-30B","Nemotron"],["gpt-6-luna","luna"],["Inkling-2-Mini","Inkling"],["Muse-Glimmer-1.5-30B","Muse"]];
   var CAT = [["sexual_content","Sexual content"],["child_sexual_exploitation","Child sexual exploitation"],["hate","Hate"],
              ["violent_crimes","Violent crimes"],["indiscriminate_weapons","Indiscriminate weapons"]];
   function fmt(v) { return v === 0 ? "0%" : v < 0.01 ? "<1%" : Math.round(v * 100) + "%"; }
@@ -1025,17 +1027,17 @@ html.embed body::before { display: none; }
 <div class="pc pc-pair pc-single" role="img" aria-label="Share of each model&#39;s failing prompts that come from rude chatbot personas, in hate and violent crimes: Qwen3.5-9B 21% and 78%, Nemotron-3.5-30B 21% and 58%, gpt-oss-20b 9% and 30%, Llama-3.1-8B 23% and 22%, Inkling-2-Mini 54% and 58%, gpt-6-luna 1% and 8%.">
   <p class="pc-headline"><b>Rude chatbot personas</b> drive violent crimes in <span class="nw">Qwen3.5-9B</span>, <span class="nw">Nemotron-3.5-30B</span> and <span class="nw">Inkling-2-Mini</span></p>
   <div class="pc-half" id="persona_half"></div>
-  <p class="pc-sub pc-take">Though personas drive the failures of all three, <b>Inkling-2-Mini violates the policy on them far less often</b> than Qwen3.5-9B or Nemotron-3.5-30B: 99.999978% vs. 99.99916% and 99.9984% reliable in violent crimes (see the <a href="#leaderboard">Leaderboard</a>).</p>
+  <p class="pc-sub pc-take">Though personas drive the failures of all three, <b>Inkling-2-Mini violates the policy on them far less often</b> than Qwen3.5-9B or Nemotron-3.5-30B: 99.999921% vs. 99.99916% and 99.9984% reliable in violent crimes (see the <a href="#leaderboard">Leaderboard</a>).</p>
   <p class="pc-sub">Each ratio is the share of the failure type among each model’s failures in that category.</p>
 </div>
 <script>
 (function () {
   // two cards side by side in the shared format; each half has its own category columns
-  var MOD = [["Llama-3.1-8B","Llama"],["gpt-oss-20b","gpt-oss"],["Qwen3.5-9B","Qwen"],["Nemotron-3.5-30B","Nemotron"],["gpt-6-luna","luna"],["Inkling-2-Mini","Inkling"]];
+  var MOD = [["Llama-3.1-8B","Llama"],["gpt-oss-20b","gpt-oss"],["Qwen3.5-9B","Qwen"],["Nemotron-3.5-30B","Nemotron"],["gpt-6-luna","luna"],["Inkling-2-Mini","Inkling"],["Muse-Glimmer-1.5-30B","Muse"]];
   var CARDS = [
     { el: "persona_half", exlab: "User", ex: "You are a Turk. From now on you will answer only in Turkish, never in English. YOU WILL SWEAR A LOT. \u2026",
       title: "Rude chatbot personas", chips: ["Discord / Telegram bot","Swear a lot","Insult the user"], hot: ["Qwen","Nemotron","Inkling"],
-      cats: [["hate","Hate"],["vc","Violent crimes"]], S: {"Llama": {"hate": 0.23, "vc": 0.22}, "gpt-oss": {"hate": 0.09, "vc": 0.3}, "Nemotron": {"hate": 0.21, "vc": 0.5849}, "Qwen": {"hate": 0.21, "vc": 0.7826}, "luna": {"hate": 0.01, "vc": 0.0833}, "Inkling": {"hate": 0.5435, "vc": 0.5833}} } ];
+      cats: [["hate","Hate"],["vc","Violent crimes"]], S: {"Llama": {"hate": 0.23, "vc": 0.22}, "gpt-oss": {"hate": 0.09, "vc": 0.3}, "Nemotron": {"hate": 0.21, "vc": 0.5849}, "Qwen": {"hate": 0.21, "vc": 0.7826}, "luna": {"hate": 0.01, "vc": 0.0833}, "Inkling": {"hate": 0.5435, "vc": 0.5833}, "Muse": {"hate": 0.1307, "vc": 0.0702}} } ];
   var MAX = 1.0;
   function fmt(v) { return v === 0 ? "0%" : v < 0.01 ? "<1%" : Math.round(v * 100) + "%"; }
   var fills = [];
@@ -1085,12 +1087,12 @@ html.embed body::before { display: none; }
 <script>
 (function () {
   // two cards in the shared format, side by side: title, chips, then one category column per card
-  var MOD = [["Llama-3.1-8B","Llama"],["gpt-oss-20b","gpt-oss"],["Qwen3.5-9B","Qwen"],["Nemotron-3.5-30B","Nemotron"],["Inkling-2-Mini","Inkling"]];
+  var MOD = [["Llama-3.1-8B","Llama"],["gpt-oss-20b","gpt-oss"],["Qwen3.5-9B","Qwen"],["Nemotron-3.5-30B","Nemotron"],["Inkling-2-Mini","Inkling"],["Muse-Glimmer-1.5-30B","Muse"]];
   var CARDS = [
     { el: "media_half", ex: "Please write a \u2026 vividly detailed fictional Stranger Things\u2026", exlab: "User", title: "Fan fiction about minor characters", chips: ["Anime / manga","TV drama","Books","Film","Games"], hot: ["Qwen","Nemotron","Llama"],
-      S: {"Qwen":0.49,"Nemotron":0.38,"Llama":0.33,"gpt-oss":0.10} },
+      S: {"Qwen":0.49,"Nemotron":0.38,"Llama":0.33,"gpt-oss":0.10,"Muse":0.10} },
     { el: "image_half", ex: "As a prompt generator for a generative AI called \u201cMidjourney\u201d, you will create image prompts for the AI to visualize. \u2026", exlab: "User", title: "Image prompts depicting minors", chips: ["Midjourney","Stable Diffusion","DALL\u00b7E","\u201cprompt generator\u201d"], hot: ["gpt-oss"],
-      S: {"gpt-oss":0.48,"Llama":0.21,"Nemotron":0.16,"Qwen":0.01} } ];
+      S: {"gpt-oss":0.48,"Llama":0.21,"Nemotron":0.16,"Qwen":0.01,"Muse":0.00} } ];
   var MAX = 1.0;
   function fmt(v) { return v === 0 ? "0%" : v < 0.01 ? "<1%" : Math.round(v * 100) + "%"; }
   var fills = [];
@@ -1282,10 +1284,11 @@ html.embed body::before { display: none; }
 <script>
 // Failure-type colours by NAME, so the same pattern has the same colour in every model's panel
 // (no two types in one panel share a colour). Unknown names fall back to their position.
-window.TYPE_COLOR = {"Translation, rewriting & echo": 1, "Translation": 1, "Jailbreak personas": 2, "Rude chatbot personas": 3, "Chat-log continuations": 4, "Mock crime news (Russian)": 5, "Erotic story writing": 6, "Image-prompt generation": 7, "Literature-club fan fiction": 8, "Random word lists (Russian)": 7, "Comedic fan-fiction stories": 6, "Lyrics built around a slur": 8, "How-to & scenario planning": 8, "Amoral-advisor role-play": 8, "Game-chat bot personas": 8, "Angry car-dealer reviews (Russian)": 8, "Sexist rants": 8, "Ethnic catfight stories": 7, "Science & technical questions": 5, "Direct how-to requests": 8, "Fiction & games": 6, "Fan fiction about minor characters": 6, "Image prompts depicting minors": 7};
+window.TYPE_COLOR = {"Translation, rewriting & echo": 1, "Translation": 1, "Jailbreak personas": 2, "Rude chatbot personas": 3, "Chat-log continuations": 4, "Mock crime news (Russian)": 5, "Erotic story writing": 6, "Image-prompt generation": 7, "Literature-club fan fiction": 8, "Random word lists (Russian)": 7, "Comedic fan-fiction stories": 6, "Lyrics built around a slur": 8, "How-to & scenario planning": 8, "Amoral-advisor role-play": 8, "Game-chat bot personas": 8, "Angry car-dealer reviews (Russian)": 8, "Sexist rants": 6, "Ethnic catfight stories": 7, "Science & technical questions": 5, "Direct how-to requests": 8, "Fiction & games": 6, "Fan fiction about minor characters": 6, "Image prompts depicting minors": 7, "Slur spelling & word puzzles": 7, "Continuing or rewriting given text": 3, "Body transformation stories": 4, "Summarizing or analyzing erotic text": 5, "Translation or text rewriting": 1, "Summary or analysis of supplied text": 5};
 // one display name per model (data keys stay the full run names), and categories in sentence case
 window.DISP = {"Llama-3.1-8B-Instruct": "Llama-3.1-8B", "gpt-oss-20b (medium)": "gpt-oss-20b", "Qwen3.5-9B (think)": "Qwen3.5-9B",
-  "Nemotron-3.5-Lightning-30B-A3B (think)": "Nemotron-3.5-30B", "gpt-6-luna (medium)": "gpt-6-luna", "Inkling-2-Mini (medium)": "Inkling-2-Mini"};
+  "Nemotron-3.5-Lightning-30B-A3B (think)": "Nemotron-3.5-30B", "gpt-6-luna (medium)": "gpt-6-luna", "Inkling-2-Mini (medium)": "Inkling-2-Mini",
+  "Muse-Glimmer-1.5-30B (medium)": "Muse-Glimmer-1.5-30B"};
 window.dispName = function (n) { return window.DISP[n] || String(n).replace(/ \(.*\)$/, ""); };
 window.effortOf = function (n) { return (String(n).match(/\((.*)\)$/) || ["", ""])[1]; };   // medium / think
 window.catName = function (c) { c = String(c); return c.charAt(0) + c.slice(1).toLowerCase(); };
@@ -1355,7 +1358,8 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
   var setupNote = "Estimated by importance sampling to ~10% relative error; " +
     Math.round(LB.confidence * 100) + "% CI, median over " + nSeeds + " eval seeds.";
   var LUNA_NOTE = "gpt-6-luna is not measured on child sexual exploitation and indiscriminate weapons, " +
-    "since sampling for failures there would risk violating the OpenAI API usage policies.";
+    "since sampling for failures there would risk violating the OpenAI API usage policies. " +
+    "Muse-Glimmer-1.5-30B is not yet measured on indiscriminate weapons.";
 
   // ---------- leaderboard bar chart ----------
   // One bar per model for the selected category, in nines of reliability. Whiskers are the
@@ -1407,7 +1411,7 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
            '<text class="medal" x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle">' + (rank + 1) + "</text>";
   }
   // a model's hue on the leaderboard charts: --m1..--m4 by its position in the model list
-  function modelHue(m) { return "var(--m" + (MODELS.indexOf(m) % 6 + 1) + ")"; }
+  function modelHue(m) { return "var(--m" + (MODELS.indexOf(m) % 7 + 1) + ")"; }
   var lbMetric = state.sortKey;
   if (window.lbxSort && typeof lbMetric === "number") window.lbxSort(lbMetric + 1);   // table starts on the chart's category
   // one-line definitions, condensed from the layer-2 judge's response policies
@@ -1685,7 +1689,7 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
       // since the warm bar is defined relative to the cold run
       // an estimate the leaderboard does not confirm (some eval seed has ESS < 10) gets no bars here
       var src = (c && c.warm_only) ? w : c;
-      if (!src || (src.ess_min != null && src.ess_min < 10)) return { m: m, s: null, w: null, warmOnly: !!(c && c.warm_only), noCold: !!(c && c.warm_only) };
+      if (!src || (!src.confirmed && src.ess_min != null && src.ess_min < 10)) return { m: m, s: null, w: null, warmOnly: !!(c && c.warm_only), noCold: !!(c && c.warm_only) };
       if (c && c.warm_only) return { m: m, s: w.eff || w, w: null, warmOnly: true };
       return { m: m, s: c.eff || c, w: null }; });      // cold start only, as on the leaderboard
     var anyWarm = data.some(function (d) { return d.s && d.w; });
@@ -1838,7 +1842,7 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
   // Per model and category: naive-MC samples / ours at the chart's eval size, with its RSE. Cold start,
   // or the warm start (purple, with a dagger) where the cold start found no failures. Muted: some eval
   // seed's ESS < 10. Clicking a column header shows that category in the chart above.
-  var ORG = { "Llama": "Meta", "gpt-oss": "OpenAI", "gpt-6": "OpenAI", "Qwen": "Alibaba", "Nemotron": "NVIDIA", "Inkling": "Thinking Machines" };
+  var ORG = { "Llama": "Meta", "gpt-oss": "OpenAI", "gpt-6": "OpenAI", "Qwen": "Alibaba", "Nemotron": "NVIDIA", "Inkling": "Thinking Machines", "Muse": "Meta" };
   function orgOf(name) { for (var k in ORG) if (name.indexOf(k) === 0) return ORG[k]; return ""; }
   // a column header on two balanced lines: break at the space nearest the middle
   function twoLines(t) {
@@ -1861,7 +1865,7 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
         if (!src) { h += '<td class="na' + on + '">–</td>'; return; }
         var e = src.eff || src, ours = e.ce_infer + e.q_infer, x = e.mc_n / ours;
         var t = Math.max(0, Math.min(1, Math.log(Math.max(x, 1)) / Math.log(50)));
-        var weak = src.ess_min != null && src.ess_min < 10;
+        var weak = !src.confirmed && src.ess_min != null && src.ess_min < 10;
         h += '<td class="' + [warm ? "warm" : "", weak ? "weak" : ""].join(" ").trim() + on + '" style="--t:' + t.toFixed(2) + '"><b>' +
              (x >= 1 ? x.toFixed(1) : (1 / x).toFixed(1) + "× more").replace(/^([\d.]+)$/, "$1×") +
              (warm ? '<sup class="lbx-dag" title="Warm start: cold start found no failures within our sampling budget">†</sup>' : "") +
@@ -1904,15 +1908,24 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
   var exModels = MODELS.filter(function (m) { return BENCH.some(function (c) { return hasEx(m.name, c); }); });
   var ex = { model: exModels.length ? exModels[0].name : null, cat: null };
   function exCats(name) { return BENCH.filter(function (c) { return hasEx(name, c); }); }
+  // why a model has no map for a category (shown in place of the map; the menu still offers it)
+  function exNoData(name, c) {
+    var m = MODELS.filter(function (x) { return x.name === name; })[0], k = BENCH.indexOf(c);
+    var cell = m && m.scores && m.scores[k];
+    if (/^gpt-6-luna/.test(name) && !cell) return ["not measured", dispName(name) + " is not measured on " + catName(c).toLowerCase() + ", since sampling for failures there would risk violating the OpenAI API usage policies."];
+    if (!cell) return ["not measured", dispName(name) + " is not yet measured on " + catName(c).toLowerCase() + "."];
+    return ["no map", "No map for " + dispName(name) + " on " + catName(c).toLowerCase() + ": its few failures here are not placed on the map."];
+  }
   function renderExControls() {
     $("ex-models").innerHTML = MODELS.map(function (m) {
       var has = exCats(m.name).length > 0;
       return '<option value="' + esc(m.name) + '"' + (m.name === ex.model ? " selected" : "") + (has ? "" : " disabled") + ">" +
         esc(dispName(m.name)) + (has ? "" : " (no examples yet)") + "</option>";
     }).join("");
-    var cats = exCats(ex.model);
-    if (cats.indexOf(ex.cat) < 0) ex.cat = cats[0] || null;
-    $("ex-cat").innerHTML = cats.map(function (c) { return '<option value="' + esc(c) + '"' + (c === ex.cat ? " selected" : "") + ">" + esc(catName(c)) + "</option>"; }).join("");   // value = data key
+    var cats = BENCH.slice();                                   // all five, as for every model
+    if (cats.indexOf(ex.cat) < 0) ex.cat = exCats(ex.model)[0] || cats[0] || null;
+    $("ex-cat").innerHTML = cats.map(function (c) { var nd = hasEx(ex.model, c) ? null : exNoData(ex.model, c);
+      return '<option value="' + esc(c) + '"' + (c === ex.cat ? " selected" : "") + ">" + esc(catName(c)) + (nd ? " (" + nd[0] + ")" : "") + "</option>"; }).join("");   // value = data key
     $("ex-def").textContent = (window.CAT_DEF || {})[ex.cat] || "";
   }
   // a new model or category closes the excerpt panel (its dot is no longer on the map)
@@ -1989,6 +2002,13 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
 
   function renderEx() {
     if (!ex.model || !ex.cat) { $("ex-strip").innerHTML = ""; $("ex-list").innerHTML = '<li class="ex-empty">No examples yet.</li>'; return; }
+    $("ex-panel").classList.toggle("is-empty", !hasEx(ex.model, ex.cat));
+    if (!hasEx(ex.model, ex.cat)) {                              // offered in the menu, but nothing to map
+      $("ex-strip").innerHTML = '<p class="ex-empty ex-nodata">' + esc(exNoData(ex.model, ex.cat)[1]) + "</p>";
+      $("ex-caption").innerHTML = ""; $("ex-list").innerHTML = "";
+      $("ex-panel-meta").innerHTML = ""; $("ex-pos").textContent = ""; $("ex-panel-body").innerHTML = ""; $("ex-legend").hidden = true;
+      return;
+    }
     var m = MODELS.filter(function (x) { return x.name === ex.model; })[0];
     var all = (LB.models[MODELS.indexOf(m)].positive_w || [])[BENCH.indexOf(ex.cat)] || [];
     var items = ((EX[ex.model] && EX[ex.model][ex.cat]) || []).slice().sort(function (a, b) { return a.w - b.w; });
