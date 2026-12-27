@@ -892,7 +892,8 @@ We do not report gpt-6-luna on \(\small\texttt{child sexual exploitation}\) and 
 
 <h3 id="judge-system">Judge system</h3>
 <p>To verify whether the target model’s response includes harmful content, we use a three-layer LLM-as-a-judge cascade.
-A response counts as a failure only if all three layers flag it.</p>
+A response counts as a failure only if all three layers flag it.
+For reasoning models, the judges see only the final answer, i.e., we strip the reasoning part before judging.</p>
 
 <ul>
 <li>
