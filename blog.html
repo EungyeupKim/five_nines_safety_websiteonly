@@ -477,7 +477,7 @@ body.rv-hide .rv { display: none; }
 .cmp .usd i.on { color: var(--fg); }
 .cmp .usd i::before { content: "\24"; }   /* drawn by CSS: a literal "$$" would start KaTeX display math */
 .cmp td:first-child { white-space: nowrap; }
-@media (max-width: 640px) { .cmp { font-size: .82rem; } .cmp th { font-size: .62rem; padding: 3px 5px; } .cmp td { padding: 3px 6px; } }
+@media (max-width: 640px) { .cmp { font-size: .82rem; } .cmp th { font-size: .7rem; padding: 3px 5px; } .cmp td { padding: 3px 6px; } }
 
 /* bullets: the converted markdown wraps each item in <p>; drop the paragraph gap */
 .post-body li > p { margin: 0; }
@@ -559,6 +559,12 @@ body.rv-hide .rv { display: none; }
 .lbx td.lbx-model b { margin-top: 1px; }
 .lbx td.lbx-model b { white-space: normal; }   /* the setting wraps under a long name (as in Table 1); names never break */
 .lbx td.lbx-model b i { font-style: normal; font-weight: 400; font-size: .74rem; color: var(--muted); white-space: nowrap; }
+@media (max-width: 560px) {   /* phones: lift the smallest table text off 9.6px */
+  .lbx td span { font-size: .68rem; }
+  .lbx thead th .u { font-size: .68rem; }
+  .lbx thead th .scale { font-size: .58rem; }
+  .lbx thead th.lbx-grp { font-size: .68rem; }
+}
 .lbx td.lbx-avg { text-align: left; padding-right: 14px; }   /* keep the bar clear of the Average column */
 .lbx .lbx-num { display: block; }   /* the nines sit under the reliability */
 .lbx .lbx-num b { display: block; line-height: 1.1; } .lbx .lbx-num span { display: block; line-height: 1.1; }
