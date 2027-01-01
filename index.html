@@ -1452,7 +1452,7 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
   // e.g. "Nemotron-3.5-Lightning-30B-A3B (think)" -> "Nemotron-3.5-L think"
   function mlab(m, x, y, anchor) {
     var eff = effortOf(m.name).replace("medium", "med");
-    var base = dispName(m.name);
+    var base = shortName(m.name);
     return '<text class="mlab" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || "end") + '">' + esc(base) +
       (eff ? ' <tspan class="eff">' + esc(eff) + "</tspan>" : "") + "</text>";
   }
@@ -1561,7 +1561,7 @@ window.typeColor = function (name, k) { return name === "Other" ? "var(--qs3)" :
       });
     } else {
       // phone: PostTrainBench-style rows, short labels right-aligned in a column, bars beside them
-      W = Math.max(300, Math.min(400, $("lbc").clientWidth)); var rowH = 30, T2 = 22, B2 = 24, LW = 124, R2 = 58; H = T2 + B2 + rowH * data.length;
+      W = Math.max(300, Math.min(400, $("lbc").clientWidth)); var rowH = 30, T2 = 22, B2 = 24, LW = 150, R2 = 58; H = T2 + B2 + rowH * data.length;
       var ga = { on: !still && !REDUCED, first: true };
       var pw2 = W - LW - R2, sx = function (v) { return LW + pw2 * (Math.max(VMIN, Math.min(isFinite(v) ? v : vmax, vmax)) - VMIN) / (vmax - VMIN); };
       for (var t2 = VMIN; t2 <= vmax; t2 += 1) {
